@@ -1,0 +1,19 @@
+FanToken：
+address:0x030e4bd7c17326a3eacb728239b7902b35645096
+Transaction Hash:0x543db8ad6ba2ddae66636133ac34e0e39b7ce22427d274c5a2fc21d29965588b
+net:Sepolia
+
+ReputationManager:
+address:0x0acbc6095da6f36b87e9ab3ad05c59c6b1bbe17e
+Transaction Hash:0x0d0aa6734157ea034bcfa1fb6151a246db74f747779646bec8bea967d87f5479
+net:Sepolia
+
+
+SocialOracle:
+address:0x1d546d98a5e14405674feb271c03674ba8550e1e
+Transaction Hash:0x3af66e003ad27058d068b0b0cac8c4a9793ea06c6d8b83694e0acb2fad618552
+net:Sepolia
+
+
+InfluencerNFT:
+It is a abstract connect.

@@ -1,0 +1,111 @@
+# CSIT5760 (L1) – Assignment 1  
+Blockchain and Smart Contracts
+
+Student ID: 21211834 
+Solidity version: '0.8.20'
+
+This README briefly describes the main design choices and assumptions for the four smart contracts in this assignment.
+
+---
+
+## 1. General Design Notes
+
+- All contracts use 'pragma solidity ^0.8.20;' to rely on built-in overflow/underflow checks.
+- Access control is enforced with 'require' statements and modifiers (for example, 'onlyAdmin', 'onlyProducer', 'onlyAuthorized').
+- Important state changes emit events for off-chain monitoring and auditing.
+- State-changing functions avoid unbounded loops; view functions are used for read-only queries.
+
+---
+
+## 2. Q1 – SupplyChainTracker
+
+Contract: 'SupplyChainTracker'
+
+- Three roles ('manufacturer', 'distributor', 'retailer') are fixed in the constructor.
+- The modifier 'onlyAuthorized' restricts 'updateStatus' to these three addresses.
+- A 'string[] history' stores all status updates; entries are only appended, never modified or deleted.
+- Each valid 'updateStatus' call awards a fixed reward 'REWARD' to the caller, stored in 'rewardBalance'.
+- The 'StatusUpdated' event records who updated the status, the new status string, and the reward.
+- 'getHistory()' and 'getRewardBalance(address)' provide transparent read access to the full history and each participant’s reward balance.
+
+Assumptions:
+
+- One contract instance represents a single product or batch.
+- Role addresses are not upgradable after deployment.
+
+---
+
+## 3. Q2 – EnergyCreditMarket
+
+Contract: 'EnergyCreditMarket'
+
+- 'admin' can:
+  - Register and remove producers ('registerProducer', 'removeProducer').
+  - Adjust the credit price ('setPrice').
+  - Withdraw ETH accumulated from sales ('withdraw').
+- Registered producers (where 'isProducer == true') call 'mintCredits' to:
+  - Increase their 'balance'.
+  - Increase 'totalIssued' and 'totalSupply'.
+- Any user can:
+  - Buy credits via 'buyCredits':
+    - Requires 'msg.value >= amount * price', with excess ETH refunded.
+    - Increases the buyer’s 'balance'.
+    - Increases 'totalSold' and 'totalSupply'.
+  - Transfer credits via 'transferCredits'.
+  - Redeem credits via 'redeemCredits':
+    - Decreases the caller’s 'balance'.
+    - Increases 'totalRedeemed'.
+    - Decreases 'totalSupply'.
+
+- 'getMarketSummary()' returns '(price, totalSupply, totalRedeemed)' for UI dashboards.
+
+Assumptions and notes:
+
+- There is no per-producer stock; minting and buying are both modelled as new issuance.  
+  Invariant: 'totalSupply = totalIssued + totalSold - totalRedeemed'.
+- Pricing is manually adjustable (no automatic bonding curve or oracle).
+- ETH paid for credits is held by the contract until withdrawn by the admin.
+
+---
+
+## 4. Q3 – TreasuryDAO
+
+Contract: 'TreasuryDAO'
+
+- The contract receives ETH via 'receive()' and holds it as a treasury.
+- A 'Proposal' contains target address, amount, description, yes/no votes and an 'executed' flag.
+- In the constructor, the deployer is given 'votingPower = 100', and 'totalVotingPower = 100' (single-member simplified DAO).
+- A member with voting power can:
+  - Create proposals using 'proposeTransfer'.
+  - Vote using 'vote', with weight equal to their 'votingPower'. Double voting is prevented by 'hasVoted'.
+  - Execute transfers via 'executeTransfer' once 'yesVotes' strictly exceed 50% of 'totalVotingPower' and the treasury balance is sufficient.
+- 'getProposal' returns full proposal details for front-end display.
+
+Assumptions:
+
+- Only the deployer has voting power; token distribution and multi-member governance are not implemented.
+- Proposals do not expire and remain valid until executed or effectively blocked by lack of funds or votes.
+
+---
+
+## 5 Q4 – MultiSigEscrow
+
+Contract: 'MultiSigEscrow'
+
+- Constructor sets three fixed parties: 'buyer', 'seller', and 'mediator'.
+- 'deposit()':
+  - Can only be called once by 'buyer'.
+  - Locks the sent ETH into 'escrowAmount' and emits 'Deposited'.
+- 'approveRelease()':
+  - Can be called by 'buyer', 'seller', or 'mediator'.
+  - Each address can approve at most once ('hasApproved').
+  - Increments 'approvals' and emits 'Approved'.
+- 'finalizeRelease()':
+  - Requires 'approvals >= 2' and 'released == false'.
+  - Transfers the entire 'escrowAmount' to 'seller', sets 'released = true', and emits 'Released'.
+- 'getEscrowStatus()' returns one of 'Pending', 'Approved', or 'Funds Released' to indicate progress.
+
+Assumptions:
+
+- Each contract instance manages a single escrow. Multiple trades require multiple deployments.
+- Cancel/refund flows are not implemented and could be added as an extension (for example, unanimous cancel).

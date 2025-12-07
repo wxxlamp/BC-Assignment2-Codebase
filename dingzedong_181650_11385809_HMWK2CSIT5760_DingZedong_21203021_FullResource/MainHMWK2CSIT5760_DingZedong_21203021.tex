@@ -1,0 +1,2224 @@
+% ！TeX program = luatex
+\documentclass[a4paper]{article}
+% \documentclass[UTF8]{ctexart}
+% 导言区
+% biber bibtex
+% \usepackage[backend=biber]{biblatex}
+
+% \usepackage{CJKutf8} % 支持中
+% fontset = none 消除Package ctex: Redefining CJKfamily `\CJKrmdefault'(ctex)	(FandolSong-Regular).
+% 重新定义字体警告
+\usepackage[fontset = none]{ctex} % 支持中文 必须先加载(LuaLaTeX)
+% 设置emoji字体 只支持 LuaLaTeX
+% 其他编译器用Noto Color Emoji只会报错
+% 只能用Noto Emoji
+% \setmonofont[Mapping={}]{Monaco}    %英文引号之类的正常显示，相当于设置英文字体
+% \setsansfont{Monaco} %设置英文字体 Monaco, Consolas,  Fantasque Sans Mono
+% \setmainfont{Monaco} %设置英文字体
+% \setCJKmainfont{微软雅黑}  %中文字体设置
+% \setCJKsansfont{楷体} %设置中文字体
+% \setCJKmonofont{} %设置中文字体
+% \usepackage{xeCJK} % 支持中文 for XeLaTeX
+\usepackage{fontspec} % 支持中文 for LuaLaTeX
+
+\usepackage{changepage} % 支持调整页边距
+
+% 主字体
+% \setmainfont{Noto Sans}
+
+% 设置备用字体
+% \newfontfamily\cjkfont{Noto Sans CJK SC}
+% \newfontfamily\symbolfont{Noto Sans Symbols}
+% \newfontfamily\emojifont{Noto Emoji}
+
+% 自动回退机制（LuaLaTeX 支持）
+\usepackage{luatexbase}
+\directlua{
+  luaotfload.add_fallback(
+    "FallbackFonts",
+    {
+      "Noto Sans:mode=harf;",
+      "Noto Serif Tamil:mode=harf;",
+      "Noto Sans CJK JP:mode=harf;",
+      "Noto Serif Tibetan:mode=harf;",
+      "Noto Sans Arabic:mode=harf;",
+      "Noto Sans Symbols:mode=harf;",
+      "Noto Sans Symbols2:mode=harf;",
+      "Noto Color Emoji:mode=harf;",
+      "Unifont:mode=harf;",
+      "Unifont Upper:mode=harf;",
+    }
+  )
+
+
+  luaotfload.add_fallback(
+    "FallbackFonts_Mono",
+    {
+      "Latin Modern Mono:mode=harf;",
+      "Fira Code:mode=harf;",
+      "JetBrains Mono:mode=harf;",
+      "DejaVu Sans Mono:mode=harf;",
+      "Noto Sans Symbols:mode=harf;",
+      "Noto Sans Symbols2:mode=harf;",
+      "Noto Color Emoji:mode=harf;",
+      "Unifont:mode=harf;",
+      "Unifont Upper:mode=harf;",
+    }
+  )
+}
+
+% 启用 fallback 特性
+\setmainfont{Noto Sans}[RawFeature={fallback=FallbackFonts}]
+\setmonofont{Noto Sans Mono}[
+  ItalicFont = {Noto Sans Mono}, % 没有斜体，用假的的斜体
+  ItalicFeatures = {FakeSlant=0.2}, % 这个才是设置假的斜体的倾斜度的，不能用UprightFeatures
+  RawFeature={fallback=FallbackFonts_Mono},
+  % UprightFeatures = {FakeSlant=0.2} % 这个会强行斜体所有
+]
+
+
+\usepackage{babel} % load before hyperref
+\usepackage[colorlinks, linkcolor=skyblue]{hyperref} % 支持超链接式
+
+\babelprovide[import, main]{english} % 加载英语支持
+\babelprovide[import]{chinese-simplified} % 加载简体中文并设为主语言
+
+
+\usepackage{array} % 支持粗线 表格
+
+
+\usepackage{amsmath} % 支持数学符号 align*
+\usepackage{amssymb} % 更多数学符号 包括 ∄ 等
+\usepackage{esint} % 支持多重积分 包括 \unicode{222F} ∮∯ 等
+\usepackage{unicode-math}
+\unimathsetup{math-style=TeX} % 使用传统的TeX数学样
+
+\usepackage{listing} % 支持代码高亮，设置高亮样式
+
+% 处理对齐问题：\toprule， \midrule
+
+%导言区插入下面三行
+\usepackage{graphicx} %插入图片的宏包
+\usepackage{float} %设置图片浮动位置的宏包
+% Deprecated 不再更新
+% \usepackage{subfigure} %插入多图时用子图显示的宏包
+% 使用 subcaption 替代
+\usepackage{subcaption} % 支持子图
+% https://xfxuezhang.blog.csdn.net/article/details/144632165?spm=1001.2101.3001.6650.4&utm_medium=distribute.pc_relevant.none-task-blog-2%7Edefault%7EYuanLiJiHua%7EPosition-4-144632165-blog-103762494.235%5Ev43%5Epc_blog_bottom_relevance_base7&depth_1-utm_source=distribute.pc_relevant.none-task-blog-2%7Edefault%7EYuanLiJiHua%7EPosition-4-144632165-blog-103762494.235%5Ev43%5Epc_blog_bottom_relevance_base7&utm_relevant_index=9
+% 还是使用 subfigure {begin/end}
+
+\usepackage{pdfpages} % 支持插入PDF
+% 和pdfpages里面的xcolor包冲突
+% \usepackage{xcolor} % 支持颜色设置
+\usepackage{tabularray} % 支持表格线调整粗细
+\usepackage{tabularx} % 支持表格自动列宽
+\usepackage{tabulary} % 支持表格自动列高
+
+\usepackage{listings}   % 支持代码高亮，设置高亮样式
+% \usepackage[usenames,dvipsnames]{xcolor}    % 支持颜色设置，用于高亮不同颜色关键字
+\usepackage{embrac}   % 支持斜体直体 粗体等字体样式的宏包
+\usepackage{colortbl}  % 支持颜色
+
+\usepackage{booktabs} % 表格的支持需要加载宏包{booktabs}
+
+\usepackage{hhline} % 支持表格分割线双横线双竖线
+\usepackage{makecell} % 支持表格内换行
+\usepackage{multirow} % 支持跨行合并单元格
+\usepackage{multicol}
+\usepackage{stfloats} % 防止表格乱跑
+
+\usepackage{longtable} % 跨页表格
+
+\usepackage{diagbox} % 支持表格斜线
+
+\usepackage{ulem} % 支持删除线 https://www.jianshu.com/p/a1838fa53882
+
+\usepackage{pifont} % 支持带圈数字
+
+\usepackage{enumitem} % 支持列表缩进
+
+\usepackage{bigstrut}
+
+\usepackage[fontsize=8pt]{fontsize}
+\usepackage{geometry} % 支持调整页边距
+
+\usepackage{epsfig} % 支持插入eps图片
+\usepackage{svg} % 支持插入svg图片
+
+\usepackage{bookmark} % Fixes the rerunfilecheck issue
+
+% 支持更高级的代码高亮
+% 需要安装python的pygments包
+% 以及minted包
+\usepackage{minted}
+% 配色风格，适合浅色
+% pygmentize -L styles 查看所有支持的风格
+\usemintedstyle{friendly}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{ltablex}
+\keepXColumns
+
+
+
+% ---------------- RISV-V Assembler syntax and style for latex lstlisting package ----------------
+% RISC-V Assembler syntax and style for latex lstlisting package
+% 
+% These are risc-v commands as per our university (University Augsburg, Germany) guidelines.
+%
+% Author: Anton Lydike
+%
+% This code is in the public domain and free of licensing
+
+% language definition
+% \begin{Language_Definition}
+\lstdefinelanguage[RISC-V]{Assembler}
+{
+  alsoletter={.}, % allow dots in keywords
+  alsodigit={0x}, % hex numbers are numbers too!
+  morekeywords=[1]{ % instructions
+    lb, lh, lw, lbu, lhu,
+    sb, sh, sw,
+    sll, slli, srl, srli, sra, srai,
+    add, addi, sub, lui, auipc,
+    xor, xori, or, ori, and, andi,
+    slt, slti, sltu, sltiu,
+    beq, bne, blt, bge, bltu, bgeu,
+    j, jr, jal, jalr, ret,
+    scall, break, nop
+  },
+  morekeywords=[2]{ % sections of our code and other directives
+    .align,.ascii,.asciiz,.byte,.data,.double,.extern,
+    .float,.globl,.half,.kdata,.ktext,.set,.space,.text,.word
+  },
+  morekeywords=[3]{ % registers
+    zero, ra, sp, gp, tp, s0, fp,
+    t0, t1, t2, t3, t4, t5, t6,
+    s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11,
+    a0, a1, a2, a3, a4, a5, a6, a7,
+    ft0, ft1, ft2, ft3, ft4, ft5, ft6, ft7,
+    fs0, fs1, fs2, fs3, fs4, fs5, fs6, fs7, fs8, fs9, fs10, fs11,
+    fa0, fa1, fa2, fa3, fa4, fa5, fa6, fa7
+  },
+  morecomment=[l]{;},   % mark ; as line comment start
+  morecomment=[l]{\#},  % as well as # (even though it is unconventional)
+  morestring=[b]",      % mark " as string start/end
+  morestring=[b]'       % also mark ' as string start/end
+}
+% \end{Language_Definition}
+
+% \begin{Language_Style_Setting}
+\definecolor{myGreen}{RGB}{50, 150, 50} % 自定义颜色代块 
+% -------------------listing 设置，代码设置-------------------
+\lstset{ %
+    backgroundcolor=\color{white},   % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}
+    basicstyle=\footnotesize,        % the size of the fonts that are used for the code
+    breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
+    breaklines=true,                 % sets automatic line breaking
+    captionpos=bl,                    % sets the caption-position to bottom
+    commentstyle=\color{myGreen},    % comment style
+    deletekeywords={\ldots},            % if you want to delete keywords from the given language
+    escapechar=\%,
+    escapeinside={`}{`},          % if you want to add LaTeX within your code
+    extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+    frame=single,                    % adds a frame around the code
+    keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+    % keywordstyle=\color{blue},       % keyword style
+    % language=Python,                      % the language of the code
+    morekeywords={*,\ldots},            % if you want to add more keywords to the set
+    numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
+    numbersep=5pt,                   % how far the line-numbers are from the code
+    numberstyle=\tiny\color{gray}, % the style that is used for the line-numbers
+    rulecolor=\color{black},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+    showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+    showstringspaces=false,          % underline spaces within strings only
+    showtabs=false,                  % show tabs within strings adding particular underscores
+    stepnumber=1,                    % the step between two line-numbers. If it's 1, each line will be numbered
+    stringstyle=\color{orange},     % string literal style
+    tabsize=4,                       % sets default tabsize to 2 spaces
+    language=[RISC-V]Assembler,                   % all code is RISC-V
+    identifierstyle=\color{teal},                 % user declared addresses are teal
+    %keywordstyle=[1]\color{blue!80!black},        % instructions are blue
+    %keywordstyle=[2]\color{orange!80!black},      % sections/other directives are orange
+    %keywordstyle=[3]\color{red!50!black},         % registers are red
+    keywordstyle=[1]\color{blue},        % instructions are blue
+    keywordstyle=[2]\color{orange},      % sections/other directives are orange
+    keywordstyle=[3]\color{red}         % registers are red
+    %title=myPython.py                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+}
+% ----------------
+% \end{Language_Style_Setting}
+
+% \setCJKmonofont{Adobe Fangsong Std} % 设置等宽字体
+
+% define color skyblue
+\usepackage{xcolor}
+\definecolor{skyblue}{RGB}{135,206,235}
+
+\lstdefinelanguage{JavaScript}{
+  morekeywords=[1]{break, continue, delete, else, for, function, if, in,
+    new, return, this, typeof, var, void, while, with},
+  % Literals, primitive types, and reference types.
+  morekeywords=[2]{false, null, true, boolean, number, undefined,
+    Array, Boolean, Date, Math, Number, String, Object},
+  % Built-ins.
+  morekeywords=[3]{eval, parseInt, parseFloat, escape, unescape},
+  sensitive,
+  morecomment=[s]{/*}{*/},
+  morecomment=[l]//,
+  morecomment=[s]{/**}{*/}, % JavaDoc style comments
+  morestring=[b]',
+  morestring=[b]"
+}[keywords, comments, strings]
+
+\begin{document}
+\newcommand*{\dif}{\mathop{}\!\mathrm{d}}
+\newcommand*{\cov}{\mathop{}\!\mathrm{cov}}
+\newcommand*{\var}{\mathop{}\!\mathrm{var}}
+\newcommand*{\normN}[2]{
+  % \ensuremath
+  {
+    {\left\lVert{ #1 }\right\rVert}_{#2}
+  }
+}
+
+
+%  \begin{CJK*}{UTF8} %{Unifont}
+    \begin{center}
+      {{\textbf{\large{CSIT5760 (L1) - Blockchain and Smart Contracts}}}}
+      \\
+      {\textbf{Homework 2}}
+      \\
+      Teacher: Prof. Pritom Rajkhowa
+      \\
+      TA: Dr. Pritom Rajkhowa
+    \end{center}
+    \begin{flushleft}
+        Student Name: Ding Zedong \newline
+        Student ID: 21203021 \newline
+        Email: zdingap@connect.ust.hk
+    \end{flushleft}
+    \hrule % 分割线
+    % Part A: Problem Set
+    % 居中，斜体，得意黑 字体
+    \hrule
+    \section*{Same as the previous homework.}
+Just setup:
+\begin{enumerate}
+    \item
+        the foundry toolchain for testing.
+    \item
+        the OpenZeppelin Contracts library for ERC-1155/ERC20/ERC721 implementation.
+    \end{enumerate}
+\section*{Question 1}
+\subsection*{Sub question (a):}
+
+
+
+\subsubsection*{Environment \& Files includes}
+\begin{enumerate}
+    \item
+        The submission will also include the testing files and dependencies for easy testing.
+    \item
+        My operating System for coding and testing is Ubuntu 25.10.
+    \item
+        The foundry version is 0.8.30.
+    \item
+        .sol is the original File
+        \newline
+        .t.sol is the testing File
+    \item
+        If directly go to the foundry\_test folder and execute \mintinline{bash}|forge test -vvvv --via-ir|, there will be test result.
+\end{enumerate}
+
+\subsubsection*{Basic Dependency Requirement}
+According to the AI's suggestions, select an empty folder, use:
+
+Firstly:
+\begin{tcolorbox}
+[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install OpenZeppelin Contracts library]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+curl -L https://foundry.paradigm.xyz | bash
+foundryup 
+forge init --force
+\end{minted}
+\end{tcolorbox}
+
+Then, use the following command to install the OpenZeppelin Contracts library:
+
+\begin{tcolorbox}
+[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install OpenZeppelin Contracts library]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+npm install @openzeppelin/contracts
+\end{minted}
+\end{tcolorbox}
+
+to install the OpenZeppelin Contracts library, which provides the ERC-1155/ERC20/ERC721 implementation.
+\newline
+It can provides both NFT and FT functionalities.
+\newline
+But better use forge/foundry's install command to install the library directly into the foundry project folder.
+\newline
+Install the dependecy after initializing the foundry project folder.
+\begin{tcolorbox}
+[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install OpenZeppelin Contracts library]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+forge install OpenZeppelin/openzeppelin-contracts
+\end{minted}
+\end{tcolorbox}
+
+Remember to add the library into the foundry.toml file's dependencies section.
+\begin{tcolorbox}
+[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install OpenZeppelin Contracts library]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
+
+remappings = [
+    "@openzeppelin/=lib/openzeppelin-contracts/"
+]
+\end{minted}
+\end{tcolorbox}
+
+Use it as the template by importing the required files.
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Example of importing ERC20 from OpenZeppelin Contracts library]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{solidity}
+import { ERC20 } from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
+contract XXX is ERC20 {
+    constructor() ERC20("XXX", "XXX") {
+        ...
+    }
+}
+\end{minted}
+\end{tcolorbox}
+
+
+\subsubsection*{Testing Problem Solution and Recommendation from AI}
+∴ Use the foundry toolchain to do the testing.
+\newline
+ \textit{\textbf{Note:} Why not use hardhat? (Also suggested by the AI)}
+\newline
+\begin{adjustwidth}{2em}{0em} % 左边缩进2em，右边不缩进
+        $\because$ The hardhat tool's testing framework need javaScript/TypeScript for extra testing.
+        \newline
+        $\therefore$ It is not as convenient as foundry's built-in testing framework. (<b>Use Solidity itself as programming language</b>)
+\end{adjustwidth}
+
+
+\subsubsection*{Method of installing foundry (Testing Framework):}
+
+Note: need to download foundry in both "question1" and "question2" folder separately.
+
+Some references:
+\href{https://getfoundry.sh/introduction/installation/}{https://getfoundry.sh/introduction/installation/}
+\newline
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install foundry]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+# on any directory/folder, it will not generate files here
+curl -L https://foundry.paradigm.xyz | bash
+foundryup
+\end{minted}
+\end{tcolorbox}
+
+Then choose The folder we download the npm dependecy before.
+\newline
+And change the directory.
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install foundry]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+cd your_directory
+\end{minted}
+\end{tcolorbox}
+
+Then, use the following command to initialize the directory.
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Initialize foundry directory]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+forge init --force 
+\end{minted}
+\end{tcolorbox}
+
+Then, the directory will auto initialize with files and folders.
+\newline
+A typical folder structure is like:
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install foundry]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+# tre is a more friendly command compare to tree
+tre
+
+[0] .
+├── [1] .github
+│   └── [2] workflows
+│       └── [3] test.yml
+├── [4] .gitignore
+├── [5] README.md
+├── [6] foundry.lock
+├── [7] foundry.toml
+├── [8] script
+│   └── [9] Counter.s.sol
+├── [10] src
+│   ├── [11] Counter.sol
+│   └── [12] problem1.sol
+├── [13] test
+│   ├── [14] Counter.t.sol
+│   └── [15] problem1.t.sol
+├── [16] .gitmodules
+└── [17] lib
+    ├── [18] forge-std
+    └── [19] openzeppelin-contracts
+
+# [10] src folder is the place to put Source Solidity files
+# [13] test folder is the place to put Test Solidity files
+# Recommend to put each test file name like the source file name + .t.sol
+# The test file's contract must inherit from Test contract in forge-std/Test.sol
+# Each its function must start with "test"
+
+# assertEq(...) function is provided to do the assertion
+# vm.prank(...) function is provided to change msg.sender
+# vm.expectRevert(...) function is provided to test the revert case
+# More functions can be found in https://getfoundry.sh/guides/best-practices/writing-contracts
+\end{minted}
+\end{tcolorbox}
+
+Then just execute the following command to do the testing.
+\newline
+\textbf{Remember to add --via-ir flag to enable the new IR-based compiler for better optimization!}
+\newline
+\textbf{ Else, there might be stack too deep error in complex contracts and tests. }
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Run tests with foundry]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+forge test --via-ir 
+\end{minted}
+\end{tcolorbox}
+
+There will be output of pass or fail of each test function.
+
+
+Output:
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Test Output Simple]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+[⠊] Compiling...
+No files changed, compilation skipped
+
+Ran 5 tests for test/problem1.t.sol:TestSupplyChainTracking
+[PASS] testAccessBasicParameters() (gas: 31542)
+[PASS] testAuthorizedUpdateAndHistory() (gas: 259324)
+[PASS] testGetHistory() (gas: 8763)
+[PASS] testGetRewardBalance() (gas: 25743)
+[PASS] testUnauthorizedUpdate() (gas: 15021)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 587.39µs (583.21µs CPU time)
+
+Ran 2 tests for test/Counter.t.sol:CounterTest
+[PASS] testFuzz_SetNumber(uint256) (runs: 256, μ: 28589, ~: 29289)
+[PASS] test_Increment() (gas: 28783)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 5.42ms (5.25ms CPU time)
+
+Ran 2 test suites in 6.70ms (6.01ms CPU time): 7 tests passed, 0 failed, 0 skipped (7 total tests)
+\end{minted}
+\end{tcolorbox}
+
+It is very clear and easy to read.
+
+\underline{Finnaly, just as what did in the previous homework,}
+\\
+\underline{implement the test cases of the smart contracts using this framework.}
+
+\textbf{Note:} All test files are included in a zip file for submission, and also appended at the end of the ReadMe file for easy reference.
+
+\subsubsection*{
+\textbf{Deliverables Reached:}
+\underline{
+Test-suite outputs with at least one failed-then-fixed test trace: 
+}
+}
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install foundry]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+forge test --via-ir
+\end{minted}
+\end{tcolorbox}
+
+Output:
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Test Output Simple with one failed test case]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+[⠊] Compiling...
+[⠘] Compiling 32 files with Solc 0.8.30
+[⠃] Solc 0.8.30 finished in 2.68s
+Compiler run successful with warnings:
+Warning (2072): Unused local variable.
+   --> src/problem1.sol:134:9:
+    |
+134 |         Role userRole = _checkRole(msg.sender);
+    |         ^^^^^^^^^^^^^
+
+Warning (2072): Unused local variable.
+   --> test/problem3.t.sol:286:17:
+    |
+286 |                 uint256 pid = uint256(log.topics[1]);
+    |                 ^^^^^^^^^^^
+
+
+Ran 5 tests for test/problem1.t.sol:TestSupplyChainTracking
+[PASS] testAccessBasicParameters() (gas: 39218)
+[PASS] testAuthorizedUpdateAndHistory() (gas: 284768)
+[PASS] testGetHistory() (gas: 10161)
+[PASS] testGetRewardBalance() (gas: 29906)
+[FAIL: next call did not revert as expected] testUnauthorizedUpdate() (gas: 110657)
+Suite result: FAILED. 4 passed; 1 failed; 0 skipped; finished in 1.48ms (1.36ms CPU time)
+
+Ran 7 tests for test/problem2.t.sol:RenewableEnergyCreditsTest
+[PASS] testAdjustCreditPrice() (gas: 34987)
+[PASS] testBuyCredits() (gas: 142311)
+[PASS] testMintByWhitelistedProducer() (gas: 133619)
+[PASS] testRedeemCredits() (gas: 154237)
+[PASS] testRegisterProducer() (gas: 47800)
+[PASS] testTotalSupply() (gas: 223891)
+[PASS] testTransferCredits() (gas: 163760)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.48ms (1.79ms CPU time)
+
+Ran 4 tests for test/problem4.t.sol:TestThreePartyEscrowSmartContract
+[PASS] testApproveReleaseWithFakeDeposit() (gas: 26358)
+[PASS] testApproveReleaseWithoutDeposit() (gas: 15363)
+[PASS] testFullFlow() (gas: 308935)
+[PASS] testUnauthorizedApproveRelease() (gas: 13528)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 1.51ms (1.33ms CPU time)
+
+Ran 3 tests for test/problem3.t.sol:DecentralizedTreasuryManagementTest
+[PASS] testAddMemberThenVoteAndExecute() (gas: 860444)
+[PASS] testNonMemberProposeTransferAndGetProposal() (gas: 193210)
+[PASS] testReceiveEther() (gas: 25586)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.74ms (1.63ms CPU time)
+
+Ran 4 test suites in 7.82ms (6.21ms CPU time): 18 tests passed, 1 failed, 0 skipped (19 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/problem1.t.sol:TestSupplyChainTracking
+[FAIL: next call did not revert as expected] testUnauthorizedUpdate() (gas: 110657)
+
+Encountered a total of 1 failing tests, 18 tests succeeded
+\end{minted}
+\end{tcolorbox}
+The output shows one failed test case: testUnauthorizedUpdate().
+\newline
+\newline
+Show the specific files's detailed test:
+
+\textbf{Note:} Remember to rename the scripts floder's sol file to sol.ingore to avoid compiling error.
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Run specific contract test]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+forge test --via-ir -vvvv --match-contract SupplyChainTracking
+\end{minted}
+\end{tcolorbox}
+
+Output:
+    
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Failed Test Output]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+[⠊] Compiling...
+No files changed, compilation skipped
+
+Ran 5 tests for test/problem1.t.sol:TestSupplyChainTracking
+[PASS] testAccessBasicParameters() (gas: 39218)
+Traces:
+  [39218] TestSupplyChainTracking::testAccessBasicParameters()
+    ├─ [705] SupplyChainTracking::getManufacturerAddress() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000111
+    ├─ [683] SupplyChainTracking::getDistributorAddress() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000112
+    ├─ [727] SupplyChainTracking::getRetailerAddress() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000113
+    ├─ [648] SupplyChainTracking::decimals() [staticcall]
+    │   └─ ← [Return] 18
+    ├─ [741] SupplyChainTracking::getEachFullCoin() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [3302] SupplyChainTracking::name() [staticcall]
+    │   └─ ← [Return] "SupplyChainCoin"
+    ├─ [0] VM::assertEq("SupplyChainCoin", "SupplyChainCoin") [staticcall]
+    │   └─ ← [Return]
+    ├─ [3456] SupplyChainTracking::symbol() [staticcall]
+    │   └─ ← [Return] "SCC"
+    ├─ [0] VM::assertEq("SCC", "SCC") [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Return]
+
+[PASS] testAuthorizedUpdateAndHistory() (gas: 284768)
+Logs:
+  In Production
+  In Production
+  In Production
+  In Production
+  In Production
+  In Production
+
+Traces:
+  [284768] TestSupplyChainTracking::testAuthorizedUpdateAndHistory()
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000111)
+    │   └─ ← [Return]
+    ├─ [97511] SupplyChainTracking::updateStatus("In Production")
+    │   ├─ emit eventTryingToUpdateStatus(user: 0x0000000000000000000000000000000000000111, newStatus: 0x66a2c484ee1ead7531929df9f95bc0ba51406eca6a9033fbd35d573043b2d9c2)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0000000000000000000000000000000000000111, value: 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [2579] SupplyChainTracking::getHistory() [staticcall]
+    │   └─ ← [Return] ["In Production"]
+    ├─ [0] VM::assertEq("In Production", "In Production") [staticcall]
+    │   └─ ← [Return]
+    ├─ [741] SupplyChainTracking::getEachFullCoin() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [1240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000111) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000112)
+    │   └─ ← [Return]
+    ├─ [53711] SupplyChainTracking::updateStatus("In Production")
+    │   ├─ emit eventTryingToUpdateStatus(user: 0x0000000000000000000000000000000000000112, newStatus: 0x66a2c484ee1ead7531929df9f95bc0ba51406eca6a9033fbd35d573043b2d9c2)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0000000000000000000000000000000000000112, value: 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [3769] SupplyChainTracking::getHistory() [staticcall]
+    │   └─ ← [Return] ["In Production", "In Production"]
+    ├─ [0] VM::assertEq("In Production", "In Production") [staticcall]
+    │   └─ ← [Return]
+    ├─ [741] SupplyChainTracking::getEachFullCoin() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [1240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000112) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000113)
+    │   └─ ← [Return]
+    ├─ [53711] SupplyChainTracking::updateStatus("In Production")
+    │   ├─ emit eventTryingToUpdateStatus(user: 0x0000000000000000000000000000000000000113, newStatus: 0x66a2c484ee1ead7531929df9f95bc0ba51406eca6a9033fbd35d573043b2d9c2)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0000000000000000000000000000000000000113, value: 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [4960] SupplyChainTracking::getHistory() [staticcall]
+    │   └─ ← [Return] ["In Production", "In Production", "In Production"]
+    ├─ [0] VM::assertEq("In Production", "In Production") [staticcall]
+    │   └─ ← [Return]
+    ├─ [741] SupplyChainTracking::getEachFullCoin() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [1240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000113) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Return]
+
+[PASS] testGetHistory() (gas: 10161)
+Traces:
+  [10161] TestSupplyChainTracking::testGetHistory()
+    ├─ [3386] SupplyChainTracking::getHistory() [staticcall]
+    │   └─ ← [Return] []
+    └─ ← [Return]
+
+[PASS] testGetRewardBalance() (gas: 29906)
+Traces:
+  [29906] TestSupplyChainTracking::testGetRewardBalance()
+    ├─ [3240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000111) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000112) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000113) [staticcall]
+    │   └─ ← [Return] 0
+    └─ ← [Return]
+
+[FAIL: next call did not revert as expected] testUnauthorizedUpdate() (gas: 110657)
+Traces:
+  [1210891] TestSupplyChainTracking::setUp()
+    ├─ [1164102] → new SupplyChainTracking@0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+    │   └─ ← [Return] 5576 bytes of code
+    └─ ← [Return]
+
+  [110657] TestSupplyChainTracking::testUnauthorizedUpdate()
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000011F)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf28dceb3:  Unauthorized: Unauthorized user)
+    │   └─ ← [Return]
+    ├─ [97511] SupplyChainTracking::updateStatus("In Transit")
+    │   ├─ emit eventTryingToUpdateStatus(user: 0x000000000000000000000000000000000000011F, newStatus: 0x3315894610e035625c44b9d34de7f4afb8c5cddba271469c32cea8e5993af23b)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x000000000000000000000000000000000000011F, value: 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    └─ ← [Revert] next call did not revert as expected
+
+Backtrace:
+  at TestSupplyChainTracking.testUnauthorizedUpdate
+
+Suite result: FAILED. 4 passed; 1 failed; 0 skipped; finished in 2.16ms (3.22ms CPU time)
+
+Ran 1 test suite in 8.39ms (2.16ms CPU time): 4 tests passed, 1 failed, 0 skipped (5 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/problem1.t.sol:TestSupplyChainTracking
+[FAIL: next call did not revert as expected] testUnauthorizedUpdate() (gas: 110657)
+
+Encountered a total of 1 failing tests, 4 tests succeeded
+\end{minted}
+\end{tcolorbox}
+
+
+Notice that:
+
+$\because$ it shows the detailed trace of the failed test case: testUnauthorizedUpdate().
+
+Explain:
+\newline
+$\rightarrow$ For calling updateStatus by an unauthorized user (0x000000000000000000000000000000000011F), 
+\newline
+the test expects a revert with the custom error Unauthorized.
+\newline
+→ But the call does not revert as expected, indicating a failure in access control.
+\newline
+\newline
+∴ add a Role Check in the updateStatus function of the SupplyChainTracking contract to ensure that only authorized users (manufacturer, distributor, retailer) can call this function.
+\newline
+\newline
+\newline
+After fixing the code, by adding:
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Fix the code by adding Role Check]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{solidity}
+require(userRole != Role.UnAuthorized, "Unauthorized: Unauthorized user");
+\end{minted}
+\end{tcolorbox}
+
+Re-run the test suite;
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Run specific contract test after fixing]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+forge test --via-ir -vvvv --match-contract SupplyChainTracking
+\end{minted}
+\end{tcolorbox}
+
+Output shows all tests pass successfully:
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Fixed Test Output]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+[⠊] Compiling...
+[⠑] Compiling 2 files with Solc 0.8.30
+[⠘] Solc 0.8.30 finished in 640.84ms
+Compiler run successful!
+
+Ran 5 tests for test/problem1.t.sol:TestSupplyChainTracking
+[PASS] testAccessBasicParameters() (gas: 39218)
+Traces:
+  [39218] TestSupplyChainTracking::testAccessBasicParameters()
+    ├─ [705] SupplyChainTracking::getManufacturerAddress() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000111
+    ├─ [683] SupplyChainTracking::getDistributorAddress() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000112
+    ├─ [727] SupplyChainTracking::getRetailerAddress() [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000113
+    ├─ [648] SupplyChainTracking::decimals() [staticcall]
+    │   └─ ← [Return] 18
+    ├─ [741] SupplyChainTracking::getEachFullCoin() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [3302] SupplyChainTracking::name() [staticcall]
+    │   └─ ← [Return] "SupplyChainCoin"
+    ├─ [0] VM::assertEq("SupplyChainCoin", "SupplyChainCoin") [staticcall]
+    │   └─ ← [Return]
+    ├─ [3456] SupplyChainTracking::symbol() [staticcall]
+    │   └─ ← [Return] "SCC"
+    ├─ [0] VM::assertEq("SCC", "SCC") [staticcall]
+    │   └─ ← [Return]
+    └─ ← [Return]
+
+[PASS] testAuthorizedUpdateAndHistory() (gas: 286652)
+Logs:
+  In Production
+  In Production
+  In Production
+  In Production
+  In Production
+  In Production
+
+Traces:
+  [286652] TestSupplyChainTracking::testAuthorizedUpdateAndHistory()
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000111)
+    │   └─ ← [Return]
+    ├─ [97959] SupplyChainTracking::updateStatus("In Production")
+    │   ├─ emit eventTryingToUpdateStatus(user: 0x0000000000000000000000000000000000000111, newStatus: 0x66a2c484ee1ead7531929df9f95bc0ba51406eca6a9033fbd35d573043b2d9c2)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0000000000000000000000000000000000000111, value: 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [2579] SupplyChainTracking::getHistory() [staticcall]
+    │   └─ ← [Return] ["In Production"]
+    ├─ [0] VM::assertEq("In Production", "In Production") [staticcall]
+    │   └─ ← [Return]
+    ├─ [741] SupplyChainTracking::getEachFullCoin() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [1240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000111) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000112)
+    │   └─ ← [Return]
+    ├─ [54341] SupplyChainTracking::updateStatus("In Production")
+    │   ├─ emit eventTryingToUpdateStatus(user: 0x0000000000000000000000000000000000000112, newStatus: 0x66a2c484ee1ead7531929df9f95bc0ba51406eca6a9033fbd35d573043b2d9c2)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0000000000000000000000000000000000000112, value: 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [3769] SupplyChainTracking::getHistory() [staticcall]
+    │   └─ ← [Return] ["In Production", "In Production"]
+    ├─ [0] VM::assertEq("In Production", "In Production") [staticcall]
+    │   └─ ← [Return]
+    ├─ [741] SupplyChainTracking::getEachFullCoin() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [1240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000112) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] VM::prank(0x0000000000000000000000000000000000000113)
+    │   └─ ← [Return]
+    ├─ [54517] SupplyChainTracking::updateStatus("In Production")
+    │   ├─ emit eventTryingToUpdateStatus(user: 0x0000000000000000000000000000000000000113, newStatus: 0x66a2c484ee1ead7531929df9f95bc0ba51406eca6a9033fbd35d573043b2d9c2)
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x0000000000000000000000000000000000000113, value: 1000000000000000000 [1e18])
+    │   └─ ← [Return]
+    ├─ [4960] SupplyChainTracking::getHistory() [staticcall]
+    │   └─ ← [Return] ["In Production", "In Production", "In Production"]
+    ├─ [0] VM::assertEq("In Production", "In Production") [staticcall]
+    │   └─ ← [Return]
+    ├─ [741] SupplyChainTracking::getEachFullCoin() [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [1240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000113) [staticcall]
+    │   └─ ← [Return] 1000000000000000000 [1e18]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    ├─ [0] console::log("In Production") [staticcall]
+    │   └─ ← [Stop]
+    └─ ← [Return]
+
+[PASS] testGetHistory() (gas: 10161)
+Traces:
+  [10161] TestSupplyChainTracking::testGetHistory()
+    ├─ [3386] SupplyChainTracking::getHistory() [staticcall]
+    │   └─ ← [Return] []
+    └─ ← [Return]
+
+[PASS] testGetRewardBalance() (gas: 29906)
+Traces:
+  [29906] TestSupplyChainTracking::testGetRewardBalance()
+    ├─ [3240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000111) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000112) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [3240] SupplyChainTracking::balanceOf(0x0000000000000000000000000000000000000113) [staticcall]
+    │   └─ ← [Return] 0
+    └─ ← [Return]
+
+[PASS] testUnauthorizedUpdate() (gas: 17448)
+Traces:
+  [17448] TestSupplyChainTracking::testUnauthorizedUpdate()
+    ├─ [0] VM::prank(0x000000000000000000000000000000000000011F)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf28dceb3:  Unauthorized: Unauthorized user)
+    │   └─ ← [Return]
+    ├─ [4054] SupplyChainTracking::updateStatus("In Transit")
+    │   ├─ emit eventTryingToUpdateStatus(user: 0x000000000000000000000000000000000000011F, newStatus: 0x3315894610e035625c44b9d34de7f4afb8c5cddba271469c32cea8e5993af23b)
+    │   └─ ← [Revert] Unauthorized: Unauthorized user
+    └─ ← [Return]
+
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 2.17ms (2.88ms CPU time)
+
+Ran 1 test suite in 7.29ms (2.17ms CPU time): 5 tests passed, 0 failed, 0 skipped (5 total tests)
+\end{minted}
+\end{tcolorbox}
+
+The testUnauthorizedUpdate() now passes,.
+
+This confirms the fix is effective.
+
+It recover the access control.
+
+
+\subsection*{Sub Question (b):}
+\subsubsection{Choose the Tool for static Test }
+
+Because in \underline{Slither, MythX, and Certora Prover} tools, only Slither is free and open-source.
+\newline
+It means it is much more open and easy to use.
+\newline
+So I choose Slither as the static analysis tool for this question.
+\newline
+\newline
+\subsubsection*{Install Slither}
+Some references:
+\href{https://github.com/crytic/slither}{slither github link}
+Just use pip to install it.
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Install Slither]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+pip install slither-analyzer
+\end{minted}
+\end{tcolorbox}
+
+
+\subsection*{Sub question (c)}
+\subsubsection*{Use Slither to do Static Analysis}
+Go to the folder which contains the solidity files.
+\newline
+Then just use the following command to do the static analysis.
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Run Slither Static Analysis]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+slither "$filename" --json "$output_file${filename}_slither_report.json"
+\end{minted}
+\end{tcolorbox}
+
+Make a new dir to do the analysis:
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Make new dir for static analysis]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+mkdir static_tester
+\end{minted}
+\end{tcolorbox}
+
+Remember to set the limitation:
+
+It will stop slither goto the dependency of the OpenZeppelin library.
+
+The OpenZeppelin library do have some problem like the solidity version too low issue.
+
+But assume it is well trusted library, so we ignore and filter out the warnings from the OpenZeppelin library shown by the slither.
+
+It is not controlable and not recommend to be changed.
+
+Therefore, create a file named \textbf{slither.config.json} in the slither execution directory with the following content:
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Set Slither Limitation]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{JSON}
+{
+    "filter_paths": "lib|node_modules"
+}
+\end{minted}
+\end{tcolorbox}
+
+\subsubsection*{Automate the Static Analysis and Generate Report}
+Go to the dir and do the analysis by following bash script/file:
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Bash Script to run Slither on all .sol files]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{bash}{./question1/static_tester/slither_auto_tester.sh}
+\end{tcolorbox}
+
+Because the complexity of the JSON output files from Slither,
+\newline
+Use AI to help analyze the structure of the JSON files and extract the required information.
+
+Use a simple Python Script to parse the JSON files and generate a concise Vulnerability Report in Markdown format.
+
+\begin{tcolorbox}[breakable,colback=skyblue!10!white, colframe=skyblue!75!black, title=Python Script to parse Slither JSON output and generate Markdown report]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{python3}{./question1/static_tester/analysis_result.py}
+\end{tcolorbox}
+
+
+\subsubsection*{
+    \textbf{Deliverable Reached:}
+    \underline{
+        text output from the verification tool.
+    }
+}
+
+The result are the following markdown files in analysis\_tables folder:
+
+\subsubsection*{Vulnerability Report for problem1.sol}
+
+\begin{longtable}{|p{1.5cm}|X|p{4.5cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|}
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endhead
+
+missing-zero-check & SupplyChainTracking.constructor(address,address,address).retailer (src/problem1.sol\#67) lacks a zero-check on : - RETAILER\_ADDRESS = retailer (src/problem1.sol\#76) & Low & Medium & src/problem1.sol & 67 & constructor \\
+\hline
+missing-zero-check & SupplyChainTracking.constructor(address,address,address).distributor (src/problem1.sol\#67) lacks a zero-check on : - DISTRIBUTOR\_ADDRESS = distributor (src/problem1.sol\#75) & Low & Medium & src/problem1.sol & 67 & constructor \\
+\hline
+missing-zero-check & SupplyChainTracking.constructor(address,address,address).manufacturer (src/problem1.sol\#67) lacks a zero-check on : - MANUFACTURER\_ADDRESS = manufacturer (src/problem1.sol\#74) & Low & Medium & src/problem1.sol & 67 & constructor \\
+\hline
+function-init-state & SupplyChainTracking.EACH\_FULL\_COIN (src/problem1.sol\#56) is set pre-construction with a non-constant function or state variable: - 10 ** uint256(decimals()) & Informational & High & src/problem1.sol & 56 & SupplyChainTracking \\
+\hline
+solc-version & Version constraint \^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html) - FullInlinerNonExpressionSplitArgumentEvaluationOrder - MissingSideEffectsOnSelectorAccess - AbiReencodingHeadOverflowWithStaticArrayCleanup - DirtyBytesArrayToStorage - DataLocationChangeInInternalOverride - NestedCalldataArrayAbiReencodingSizeValidation - SignedImmutables - ABIDecodeTwoDimensionalArrayMemory - KeccakCaching. It is used by: - \^0.8.0 (src/problem1.sol\#4) & Informational & High & src/problem1.sol & 4 &  \\
+\hline
+naming-convention & Variable SupplyChainTracking.DISTRIBUTOR\_ADDRESS (src/problem1.sol\#46) is not in mixedCase & Informational & High & src/problem1.sol & 46 & SupplyChainTracking \\
+\hline
+naming-convention & Event SupplyChainTracking.eventTryingToUpdateStatus(address,string) (src/problem1.sol\#122) is not in CapWords & Informational & High & src/problem1.sol & 122 & SupplyChainTracking \\
+\hline
+naming-convention & Variable SupplyChainTracking.RETAILER\_ADDRESS (src/problem1.sol\#47) is not in mixedCase & Informational & High & src/problem1.sol & 47 & SupplyChainTracking \\
+\hline
+naming-convention & Variable SupplyChainTracking.EACH\_FULL\_COIN (src/problem1.sol\#56) is not in mixedCase & Informational & High & src/problem1.sol & 56 & SupplyChainTracking \\
+\hline
+naming-convention & Variable SupplyChainTracking.MANUFACTURER\_ADDRESS (src/problem1.sol\#45) is not in mixedCase & Informational & High & src/problem1.sol & 45 & SupplyChainTracking \\
+\hline
+naming-convention & Variable SupplyChainTracking.\_\_history (src/problem1.sol\#64) is not in mixedCase & Informational & High & src/problem1.sol & 64 & SupplyChainTracking \\
+\hline
+
+\end{longtable}
+
+\newpage
+\subsubsection*{Vulnerability Report for problem2.sol}
+
+\begin{longtable}{|p{1.5cm}|X|p{4.5cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|}
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endhead
+
+events-maths & RenewableEnergyCredits.setPerCreditPrice(uint256) (src/problem2.sol\#220-226) should emit an event for: - \_\_perCreditPrice = newPerCreditPrice (src/problem2.sol\#225) & Low & Medium & src/problem2.sol & 220-226 & RenewableEnergyCredits \\
+\hline
+events-maths & RenewableEnergyCredits.redeemCredits(uint256) (src/problem2.sol\#204-215) should emit an event for: - \_\_totalRedeemed += amount (src/problem2.sol\#214) & Low & Medium & src/problem2.sol & 204-215 & RenewableEnergyCredits \\
+\hline
+events-maths & RenewableEnergyCredits.mintCredits(uint256) (src/problem2.sol\#149-159) should emit an event for: - \_\_totalSupply += amount (src/problem2.sol\#158) & Low & Medium & src/problem2.sol & 149-159 & RenewableEnergyCredits \\
+\hline
+events-maths & RenewableEnergyCredits.buyCredits(uint256) (src/problem2.sol\#164-184) should emit an event for: - \_\_totalSupply += amount (src/problem2.sol\#172) & Low & Medium & src/problem2.sol & 164-184 & RenewableEnergyCredits \\
+\hline
+boolean-equal & RenewableEnergyCredits.whitelistedProducerOnlyFunction() (src/problem2.sol\#81-85) compares to a boolean constant: - require(bool,string)(isWhitelistProducer[msg.sender] == true, Unauthorized: Only whitelisted producer(s) can perform this action) (src/problem2.sol\#82-84) & Informational & High & src/problem2.sol & 81-85 & RenewableEnergyCredits \\
+\hline
+solc-version & Version constraint \^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html) - FullInlinerNonExpressionSplitArgumentEvaluationOrder - MissingSideEffectsOnSelectorAccess - AbiReencodingHeadOverflowWithStaticArrayCleanup - DirtyBytesArrayToStorage - DataLocationChangeInInternalOverride - NestedCalldataArrayAbiReencodingSizeValidation - SignedImmutables - ABIDecodeTwoDimensionalArrayMemory - KeccakCaching. It is used by: - \^0.8.0 (src/problem2.sol\#4) & Informational & High & src/problem2.sol & 4 &  \\
+\hline
+low-level-calls & Low level call in RenewableEnergyCredits.buyCredits(uint256) (src/problem2.sol\#164-184): - (success,None) = CONTRACT\_OWNER.call\{value: amount * \_\_perCreditPrice\}() (src/problem2.sol\#180) & Informational & High & src/problem2.sol & 164-184 & RenewableEnergyCredits \\
+\hline
+naming-convention & Variable RenewableEnergyCredits.\_\_perCreditPrice (src/problem2.sol\#46) is not in mixedCase & Informational & High & src/problem2.sol & 46 & RenewableEnergyCredits \\
+\hline
+naming-convention & Variable RenewableEnergyCredits.\_\_totalRedeemed (src/problem2.sol\#53) is not in mixedCase & Informational & High & src/problem2.sol & 53 & RenewableEnergyCredits \\
+\hline
+naming-convention & Variable RenewableEnergyCredits.\_\_totalSupply (src/problem2.sol\#50) is not in mixedCase & Informational & High & src/problem2.sol & 50 & RenewableEnergyCredits \\
+\hline
+naming-convention & Variable RenewableEnergyCredits.CONTRACT\_OWNER (src/problem2.sol\#42) is not in mixedCase & Informational & High & src/problem2.sol & 42 & RenewableEnergyCredits \\
+\hline
+\end{longtable}
+
+
+\newpage
+\subsubsection*{Vulnerability Report for problem3.sol}
+
+
+\begin{longtable}{|p{1.5cm}|X|p{4.5cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|}
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endhead
+
+reentrancy-eth & Reentrancy in DecentralizedTreasuryManagement.vote(uint256,bool) (src/problem3.sol\#243-290): External calls: - executeTransfer(proposal) (src/problem3.sol\#276) - (success,None) = proposal.to.call\{value: proposal.amount\}() (src/problem3.sol\#301) State variables written after the call(s): - proposal.executed = true (src/problem3.sol\#278) DecentralizedTreasuryManagement.proposals (src/problem3.sol\#41) can be used in cross function reentrancies: - DecentralizedTreasuryManagement.getProposal(uint256) (src/problem3.sol\#320-342) - DecentralizedTreasuryManagement.proposeTransfer(address,uint256,string) (src/problem3.sol\#202-239) - DecentralizedTreasuryManagement.vote(uint256,bool) (src/problem3.sol\#243-290) & High & Medium & src/problem3.sol & 243--290 & DecentralizedTreasuryManagement \\
+\hline
+reentrancy-events & Reentrancy in DecentralizedTreasuryManagement.executeTransfer(DecentralizedTreasuryManagement.Proposal) (src/problem3.sol\#294-309): External calls: - (success,None) = proposal.to.call\{value: proposal.amount\}() (src/problem3.sol\#301) Event emitted after the call(s): - ProposalExecuted(proposal.id,proposal.to,proposal.amount) (src/problem3.sol\#308) & Low & Medium & src/problem3.sol & 294--309 & DecentralizedTreasuryManagement \\
+\hline
+boolean-equal & DecentralizedTreasuryManagement.\_requireMember() (src/problem3.sol\#122-127) compares to a boolean constant: - require(bool,string)(isMember[msg.sender] == true, Only member can perform this action) (src/problem3.sol\#123-126) & Informational & High & src/problem3.sol & 122--127 & DecentralizedTreasuryManagement \\
+\hline
+dead-code & DecentralizedTreasuryManagement.checkProposalMeetThresholds(uint256) (src/problem3.sol\#173-181) is never used and should be removed & Informational & Medium & src/problem3.sol & 173--181 & DecentralizedTreasuryManagement \\
+\hline
+dead-code & DecentralizedTreasuryManagement.\_checkMemberVotedFunction(uint256) (src/problem3.sol\#99-104) is never used and should be removed & Informational & Medium & src/problem3.sol & 99--104 & DecentralizedTreasuryManagement \\
+\hline
+dead-code & DecentralizedTreasuryManagement.\_checkProposalIsOpenFunction(uint256) (src/problem3.sol\#115-120) is never used and should be removed & Informational & Medium & src/problem3.sol & 115--120 & DecentralizedTreasuryManagement \\
+\hline
+dead-code & DecentralizedTreasuryManagement.executeTransfer(uint256) (src/problem3.sol\#312-317) is never used and should be removed & Informational & Medium & src/problem3.sol & 312--317 & DecentralizedTreasuryManagement \\
+\hline
+solc-version & Version constraint \^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html) - FullInlinerNonExpressionSplitArgumentEvaluationOrder - MissingSideEffectsOnSelectorAccess - AbiReencodingHeadOverflowWithStaticArrayCleanup - DirtyBytesArrayToStorage - DataLocationChangeInInternalOverride - NestedCalldataArrayAbiReencodingSizeValidation - SignedImmutables - ABIDecodeTwoDimensionalArrayMemory - KeccakCaching. It is used by: - \^0.8.0 (src/problem3.sol\#3) & Informational & High & src/problem3.sol & 3 &  \\
+\hline
+low-level-calls & Low level call in DecentralizedTreasuryManagement.executeTransfer(DecentralizedTreasuryManagement.Proposal) (src/problem3.sol\#294-309): - (success,None) = proposal.to.call\{value: proposal.amount\}() (src/problem3.sol\#301) & Informational & High & src/problem3.sol & 294--309 & DecentralizedTreasuryManagement \\
+\hline
+naming-convention & Variable DecentralizedTreasuryManagement.CONTRACT\_DEPLOYER (src/problem3.sol\#17) is not in mixedCase & Informational & High & src/problem3.sol & 17 & DecentralizedTreasuryManagement \\
+\hline
+naming-convention & Variable DecentralizedTreasuryManagement.DAO\_TREASURY (src/problem3.sol\#13) is not in mixedCase & Informational & High & src/problem3.sol & 13 & DecentralizedTreasuryManagement \\
+\hline
+
+\end{longtable}
+
+\newpage
+\subsubsection*{Vulnerability Report for problem4.sol}
+
+\begin{longtable}{|p{1.5cm}|X|p{4.5cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|}
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endhead
+
+incorrect-equality & ThreePartyEscrowSmartContract.finalizeRelease() (src/problem4.sol\#240-292) uses a dangerous strict equality: - require(bool,string)(buyerDepositedAmount == address(this).balance, Deposit amount mismatch) (src/problem4.sol\#262-264) & Medium & High & src/problem4.sol & 240--292 & ThreePartyEscrowSmartContract \\
+\hline
+missing-zero-check & ThreePartyEscrowSmartContract.constructor(address,address,address).mediator (src/problem4.sol\#65) lacks a zero-check on : - MEDIATOR = mediator (src/problem4.sol\#69) & Low & Medium & src/problem4.sol & 65 & constructor \\
+\hline
+missing-zero-check & ThreePartyEscrowSmartContract.constructor(address,address,address).buyer (src/problem4.sol\#63) lacks a zero-check on : - BUYER = buyer (src/problem4.sol\#67) & Low & Medium & src/problem4.sol & 63 & constructor \\
+\hline
+missing-zero-check & ThreePartyEscrowSmartContract.constructor(address,address,address).seller (src/problem4.sol\#64) lacks a zero-check on : - SELLER = seller (src/problem4.sol\#68) & Low & Medium & src/problem4.sol & 64 & constructor \\
+\hline
+solc-version & Version constraint \^0.8.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html) - FullInlinerNonExpressionSplitArgumentEvaluationOrder - MissingSideEffectsOnSelectorAccess - AbiReencodingHeadOverflowWithStaticArrayCleanup - DirtyBytesArrayToStorage - DataLocationChangeInInternalOverride - NestedCalldataArrayAbiReencodingSizeValidation - SignedImmutables - ABIDecodeTwoDimensionalArrayMemory - KeccakCaching. It is used by: - \^0.8.0 (src/problem4.sol\#4) & Informational & High & src/problem4.sol & 4 &  \\
+\hline
+naming-convention & Variable ThreePartyEscrowSmartContract.SELLER (src/problem4.sol\#13) is not in mixedCase & Informational & High & src/problem4.sol & 13 & ThreePartyEscrowSmartContract \\
+\hline
+naming-convention & Variable ThreePartyEscrowSmartContract.BUYER (src/problem4.sol\#12) is not in mixedCase & Informational & High & src/problem4.sol & 12 & ThreePartyEscrowSmartContract \\
+\hline
+naming-convention & Variable ThreePartyEscrowSmartContract.MEDIATOR (src/problem4.sol\#14) is not in mixedCase & Informational & High & src/problem4.sol & 14 & ThreePartyEscrowSmartContract \\
+\hline
+reentrancy-unlimited-gas & Reentrancy in ThreePartyEscrowSmartContract.approveRelease() (src/problem4.sol\#150-238): External calls: - finalizeRelease() (src/problem4.sol\#222) - address(SELLER).transfer(buyerDepositedAmount) (src/problem4.sol\#278) State variables written after the call(s): - escrowStatus = EscrowStatus.FundsReleased (src/problem4.sol\#224) & Informational & Medium & src/problem4.sol & 150--238 & ThreePartyEscrowSmartContract \\
+\hline
+reentrancy-unlimited-gas & Reentrancy in ThreePartyEscrowSmartContract.finalizeRelease() (src/problem4.sol\#240-292): External calls: - address(SELLER).transfer(buyerDepositedAmount) (src/problem4.sol\#278) State variables written after the call(s): - depositRecords[BUYER] = 0 (src/problem4.sol\#283) - escrowStatus = EscrowStatus.FundsReleased (src/problem4.sol\#286) Event emitted after the call(s): - FundsReleasedEvent(SELLER,buyerDepositedAmount) (src/problem4.sol\#280) & Informational & Medium & src/problem4.sol & 240--292 & ThreePartyEscrowSmartContract \\
+\hline
+
+\end{longtable}
+
+\subsubsection*{Vulnerability Report  Summary}
+
+Summary:
+\begin{itemize}
+    \item
+        Problem1.sol
+        \begin{itemize}
+            \item
+                \textbf{Problem:}
+                No checking of Passing 0 address in constructor (Medium Severity)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Add require statements for 0 address checking.
+                }
+                \newline
+            \item
+                \textbf{Problem:}
+                Initialization of EACH\_FULL\_COIN using a non-constant function (Low Severity)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Move the initialization to the constructor.
+                }
+                \newline
+            \item
+                \textbf{Problem:}
+                Naming convention issues (Informational)
+                \newline
+                \newline
+                \begin{tcolorbox}[breakable,colback=white!10!white, colframe=black!75!black]
+                    \textbf{Fix:}
+                    Change the variable and event names to follow mixedCase and CapWords conventions. 
+                    \newline
+                    Variables: manufacturerAddress, 
+                    \newline
+                    Should not be all uppercase.
+                    \newline
+                    Events: EventTryingToUpdateStatus
+                    \newline
+                    Constant: THERE\_IS\_NO\_CONSTANTS in this contract.
+                    \newline
+                    \newline
+                    \textit{
+                    Note: do not use any underscore prefix for private variables.
+                    \newline
+                    $\because$ it will be detected as non-standard naming problem.
+                    \newline
+                    $\rightarrow$ So change \_\_history to historyPrivate instead.
+                    \newline
+                    $\rightarrow$ Also change the function \_checkRole to checkRoleInternal.
+                    }
+                    \newline
+                    \textbf{Note [Wrong Report]:}
+                    \newline
+                    The immutable variables are considered to be cammelCase instead of capitalized underscore constants, like (manufacturerAddress).
+                    \newline
+                    But the compiler will suggest to use all uppercase with underscore for immutable variables. (like MANUFACTURER\_ADDRESS)
+                    \newline
+                    \newline
+                    $\because$ the compiler update first then the slither update,
+                    \newline
+                    and asked to our professor/teacher/TA for confirmation,
+                    \newline
+                    $\therefore$ keep the immutable variables as all uppercase with underscore to follow the latest Solidity compiler suggestion.
+                \end{tcolorbox}
+            \item
+                \textbf{Problem:}
+                Solidity version pragma issue (Informational)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Use a newer version pragma: 0.8.30 or above.
+                }
+        \end{itemize}
+    \item
+        Problem2.sol
+        \begin{itemize}
+            \item
+                \textbf{Problem:}
+                events-maths issue (Low Severity)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Add appropriate event After all Public Value Change.
+                }
+                \newline
+            \item
+                \textbf{Problem:}
+                Boolean equality comparison (Low Severity)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Change "isWhitelistProducer[msg.sender] == true" to "isWhitelistProducer[msg.sender]".
+                }
+            \newline
+            \item
+                \textbf{Problem:}
+                Naming convention issues (Informational)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Change the variable names to follow mixedCase convention.
+                \newline
+                Just Like problem1.sol, do not use any underscore prefix for private variables and consider immutable variables as normal variables instead of constants.
+                }
+            \newline
+            \item
+                \textbf{Problem:}
+                Solidity version pragma issue (Informational)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Use a newer version pragma: 0.8.30 or above.
+                }
+            \newline
+            \item
+                \textbf{Problem:}
+                Low-level call usage (Informational)
+                \newline
+                \newline
+                \begin{tcolorbox}[breakable,colback=white!10!white, colframe=black!75!black]
+                    \textbf{Fix[Wrong Report]:}
+                    The transfer() and send() methods are no longer recommended for sending Ether due to gas limit issues and Stuck Ether problems.
+                    \newline
+                    \begin{itemize}
+                    \item if not received, money will stucked in the contract.
+                    \item if the recipient is a contract, and the gas required for the fallback/receive function exceeds 2300 gas, the transfer will fail.
+                    \end{itemize}
+                \end{tcolorbox}
+                From the suggestion of Official Solidity Document and Consensys Best Practices, and OpenZeppelin Forum:
+                \newline
+                $\rightarrow$ The low-level call is necessary here to send Ether to an arbitrary address.
+                \newline
+                $\rightarrow$ So keep using low-level call, and keep the proper error handling to it here.
+                \newline
+                \newline
+                \begin{itemize}
+                    \item \href{https://docs.soliditylang.org/en/latest/security-considerations.html#sending-and-receiving-ether}{Solidity Official Doc Link}
+                    \item \href{https://consensys.github.io/smart-contract-best-practices/development-recommendations/known-attacks/#use-call-instead-of-transfer}{Consensys Best Practices Link}
+                    \item \href{https://forum.openzeppelin.com/}{OpenZeppelin Forum Link}
+                \end{itemize}
+        \end{itemize}
+    \item
+        Problem3.sol
+        \begin{itemize}
+            \item
+                \textbf{Problem:}
+                Reentrancy vulnerability (High Severity)
+                \newline
+                \newline
+                \begin{tcolorbox}[breakable,colback=white!10!white, colframe=black!75!black]
+                    \textbf{Fix:}
+                    Use the Checks-Effects-Interactions pattern to prevent reentrancy attacks.
+                    \newline
+                    Update the state variables before making external calls.
+                    \newline
+                    proposal.executed = true; should be before the external call.
+                \end{tcolorbox}
+            \item
+                \textbf{Problem:}
+                Dead code (Medium Severity)
+                \newline
+                \newline
+                \begin{tcolorbox}[breakable,colback=white!10!white, colframe=black!75!black]
+                \textbf{Fix:}
+                Remove the unused functions to reduce code complexity and potential confusion.
+                \newline
+                And add some public functions for internal storage call and transparency of voting process.
+                \end{tcolorbox}
+            \item
+                \textbf{Problem:}
+                Boolean equality comparison (Low Severity)
+                \newline
+                \newline
+                 \begin{tcolorbox}[breakable,colback=white!10!white, colframe=black!75!black]
+                \textbf{Fix:}
+                Change "isMember[msg.sender] == true" to "isMember[msg.sender]".
+                \end{tcolorbox}
+            \item
+                \textbf{Problem:}
+                Naming convention issues (Informational)
+                \newline
+                \newline
+                \begin{tcolorbox}[breakable,colback=white!10!white, colframe=black!75!black]
+                \textbf{Fix:}
+                Change the variable names to follow mixedCase convention.
+                \end{tcolorbox}
+            \item
+                \textbf{Problem:}
+                Solidity version pragma issue (Informational)
+                \newline
+                \newline
+                \begin{tcolorbox}[breakable,colback=white!10!white, colframe=black!75!black]
+                \textbf{Fix:}
+                Use a newer version pragma: 0.8.30 or above.
+                \end{tcolorbox}
+            \item
+                \textbf{Problem:}
+                Low-level call usage (Informational)
+                \newline
+                \newline
+                \begin{tcolorbox}[breakable,colback=white!10!white, colframe=black!75!black]
+                \textbf{Fix[Wrong Report]:}
+                Same as problem2.sol, keep using low-level call with proper error handling.
+                [Recommanded by Official Solidity Document, community and Consensys Best Practices]
+                \end{tcolorbox}
+        \end{itemize}
+    \item
+        Problem4.sol
+        \begin{itemize}
+            \item
+                \textbf{Problem:}
+                Incorrect equality comparison (Medium Severity)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Change the strict equality to a range check to allow for minor discrepancies.
+                }
+            \item
+                \textbf{Problem:}
+                Reentrancy vulnerability (Medium Severity)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix[Wrong Report]:}
+                Use the Checks-Effects-Interactions pattern to prevent reentrancy attacks.
+                \newline
+                Update the state variables before making external calls.
+                \newline
+                \newline
+                Because the FundRelease is set while Real Transfer is made,
+                \newline
+                There is no way to set the FundRelease state before the external call.
+                \newline
+                So keep the current structure.
+                \newline
+                \newline
+                Use AI's suggestion:
+                \newline
+                Already check and add the state is Approved not FundRelease before transfer the funds.
+                \newline
+                [This will Prevent re-approval and re-entrancy attack.]
+                }
+            \item
+                \textbf{Problem:}
+                Missing zero-check in constructor (Low Severity)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Add require statements for 0 address checking.
+                }
+            \item
+                \textbf{Problem:}
+                Naming convention issues (Informational)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Change the variable names to follow mixedCase convention.
+                }
+            \item
+                \textbf{Problem:}
+                Solidity version pragma issue (Informational)
+                \newline
+                \newline
+                \underline{
+                \textbf{Fix:}
+                Use a newer version pragma: 0.8.30 or above.
+                }
+        \end{itemize}
+\end{itemize}
+
+Now Re-run the security tests after applying the fixes.
+
+\subsubsection*{Test Result After Fixes}
+
+\subsubsection*{ problem1.safe.sol }
+
+\begin{itemize}
+\item Keep the immutable variables as all uppercase with underscore to follow the latest Solidity compiler suggestion.
+\end{itemize}
+
+\begin{longtable}{|p{1.5cm}|X|p{4.5cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|}
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endhead
+
+naming-convention & Variable SupplyChainTracking.DISTRIBUTOR\_ADDRESS (src/problem1.safe.sol\#47) is not in mixedCase & Informational & High & src/problem1.safe.sol & 47 & SupplyChainTracking \\
+\hline
+naming-convention & Variable SupplyChainTracking.RETAILER\_ADDRESS (src/problem1.safe.sol\#48) is not in mixedCase & Informational & High & src/problem1.safe.sol & 48 & SupplyChainTracking \\
+\hline
+naming-convention & Variable SupplyChainTracking.EACH\_FULL\_COIN (src/problem1.safe.sol\#60) is not in mixedCase & Informational & High & src/problem1.safe.sol & 60 & SupplyChainTracking \\
+\hline
+naming-convention & Variable SupplyChainTracking.MANUFACTURER\_ADDRESS (src/problem1.safe.sol\#46) is not in mixedCase & Informational & High & src/problem1.safe.sol & 46 & SupplyChainTracking \\
+\hline
+
+\end{longtable}
+
+
+\subsubsection*{ problem2.safe.sol }
+
+\begin{itemize}
+\item
+Low-level-calls are recommended in this situation. (See the "Fix[Wrong Report]" in the summary above.)
+\end{itemize}
+\begin{itemize}
+\item
+Keep the immutable variables as all uppercase with underscore to follow the latest Solidity compiler suggestion.
+\end{itemize}
+
+
+\begin{longtable}{|p{1.5cm}|X|p{4.5cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|}
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endhead
+
+low-level-calls & Low level call in RenewableEnergyCredits.buyCredits(uint256) (src/problem2.safe.sol\#171-197): - (success,None) = CONTRACT\_OWNER.call\{value: amount * perCreditPricePrivate\}() (src/problem2.safe.sol\#193) & Informational & High & src/problem2.safe.sol & 171--197 & RenewableEnergyCredits \\
+\hline
+naming-convention & Variable RenewableEnergyCredits.CONTRACT\_OWNER (src/problem2.safe.sol\#43) is not in mixedCase & Informational & High & src/problem2.safe.sol & 43 & RenewableEnergyCredits \\
+\hline
+
+\end{longtable}
+
+
+
+\subsubsection*{problem3.safe.sol}
+
+\begin{itemize}
+\item
+Low-level-calls are recommended in this situation. (See the "Fix[Wrong Report]" in the summary above.) 
+\item
+Keep the immutable variables as all uppercase with underscore to follow the latest Solidity compiler suggestion.
+\end{itemize}
+
+
+\begin{longtable}{|p{1.5cm}|X|p{4.5cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|}
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endhead
+
+low-level-calls & Low level call in DecentralizedTreasuryManagement.executeTransfer(DecentralizedTreasuryManagement.Proposal) (src/problem3.safe.sol\#292-314): - (success,None) = proposal.to.call\{value: proposal.amount\}() (src/problem3.safe.sol\#311) & Informational & High & src/problem3.safe.sol & 292--314 & DecentralizedTreasuryManagement \\
+\hline
+naming-convention & Variable DecentralizedTreasuryManagement.CONTRACT\_DEPLOYER (src/problem3.safe.sol\#17) is not in mixedCase & Informational & High & src/problem3.safe.sol & 17 & DecentralizedTreasuryManagement \\
+\hline
+naming-convention & Variable DecentralizedTreasuryManagement.DAO\_TREASURY (src/problem3.safe.sol\#13) is not in mixedCase & Informational & High & src/problem3.safe.sol & 13 & DecentralizedTreasuryManagement \\
+\hline
+
+\end{longtable}
+
+
+\subsubsection*{problem4.safe.sol}
+
+\begin{itemize}
+\item
+Low-level-calls are recommended in this situation. (See the "Fix[Wrong Report]" in the summary above.)
+\item
+Keep the immutable variables as all uppercase with underscore to follow the latest Solidity compiler suggestion.
+\item
+The reentrancy issues have been mitigated by checking the state before making external calls.
+\newline
+But the Event and Update of State must be after the external call due to the logic of fund release.
+(For getting the real status of fund release.)
+\newline
+\textbf{Note:}There is already security of state checking before the externel call/transfer to prevent re-approval and re-entrancy attack.
+\end{itemize}
+
+\begin{longtable}{|p{1.5cm}|X|p{4.5cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|p{1cm}|}
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Vulnerability (check)} & \textbf{Description} & \textbf{Severity (impact)} & \textbf{Confidence} & \textbf{File} & \textbf{Line} & \textbf{Function} \\
+\hline
+\endhead
+
+reentrancy-eth & Reentrancy in ThreePartyEscrowSmartContract.approveRelease() (src/problem4.safe.sol\#153-241): External calls: - finalizeRelease() (src/problem4.safe.sol\#225) - (success,None) = SELLER\_ADDRESS.call\{value: buyerDepositedAmount\}() (src/problem4.safe.sol\#295) State variables written after the call(s): - escrowStatus = EscrowStatus.FundsReleased (src/problem4.safe.sol\#227) ThreePartyEscrowSmartContract.escrowStatus (src/problem4.safe.sol\#50) can be used in cross function reentrancies: - ThreePartyEscrowSmartContract.approveRelease() (src/problem4.safe.sol\#153-241) - ThreePartyEscrowSmartContract.constructor(address,address,address) (src/problem4.safe.sol\#60-74) - ThreePartyEscrowSmartContract.deposit() (src/problem4.safe.sol\#92-138) - ThreePartyEscrowSmartContract.finalizeRelease() (src/problem4.safe.sol\#243-308) - ThreePartyEscrowSmartContract.getEscrowStatus() (src/problem4.safe.sol\#310-320) & High & Medium & src/problem4.safe.sol & 153--241 & ThreePartyEscrowSmartContract \\
+\hline
+reentrancy-eth & Reentrancy in ThreePartyEscrowSmartContract.finalizeRelease() (src/problem4.safe.sol\#243-308): External calls: - (success,None) = SELLER\_ADDRESS.call\{value: buyerDepositedAmount\}() (src/problem4.safe.sol\#295) State variables written after the call(s): - depositRecords[BUYER\_ADDRESS] = 0 (src/problem4.safe.sol\#299) ThreePartyEscrowSmartContract.depositRecords (src/problem4.safe.sol\#33) can be used in cross function reentrancies: - ThreePartyEscrowSmartContract.deposit() (src/problem4.safe.sol\#92-138) - ThreePartyEscrowSmartContract.finalizeRelease() (src/problem4.safe.sol\#243-308) - escrowStatus = EscrowStatus.FundsReleased (src/problem4.safe.sol\#302) ThreePartyEscrowSmartContract.escrowStatus (src/problem4.safe.sol\#50) can be used in cross function reentrancies: - ThreePartyEscrowSmartContract.approveRelease() (src/problem4.safe.sol\#153-241) - ThreePartyEscrowSmartContract.constructor(address,address,address) (src/problem4.safe.sol\#60-74) - ThreePartyEscrowSmartContract.deposit() (src/problem4.safe.sol\#92-138) - ThreePartyEscrowSmartContract.finalizeRelease() (src/problem4.safe.sol\#243-308) - ThreePartyEscrowSmartContract.getEscrowStatus() (src/problem4.safe.sol\#310-320) & High & Medium & src/problem4.safe.sol & 243--308 & ThreePartyEscrowSmartContract \\
+\hline
+low-level-calls & Low level call in ThreePartyEscrowSmartContract.finalizeRelease() (src/problem4.safe.sol\#243-308): - (success,None) = SELLER\_ADDRESS.call\{value: buyerDepositedAmount\}() (src/problem4.safe.sol\#295) & Informational & High & src/problem4.safe.sol & 243--308 & ThreePartyEscrowSmartContract \\
+\hline
+naming-convention & Variable ThreePartyEscrowSmartContract.BUYER\_ADDRESS (src/problem4.safe.sol\#10) is not in mixedCase & Informational & High & src/problem4.safe.sol & 10 & ThreePartyEscrowSmartContract \\
+\hline
+naming-convention & Variable ThreePartyEscrowSmartContract.SELLER\_ADDRESS (src/problem4.safe.sol\#11) is not in mixedCase & Informational & High & src/problem4.safe.sol & 11 & ThreePartyEscrowSmartContract \\
+\hline
+naming-convention & Variable ThreePartyEscrowSmartContract.MEDIATOR\_ADDRESS (src/problem4.safe.sol\#12) is not in mixedCase & Informational & High & src/problem4.safe.sol & 12 & ThreePartyEscrowSmartContract \\
+\hline
+
+\end{longtable}
+
+
+\subsection*{Sub question (d)}
+\subsubsection*{
+\textbf{
+Deliverable Reached
+}
+\underline{
+verification URLs from Etherscan.
+}
+}
+
+Find that the metamask is only for user interface and wallet management, not for contract deployment and verification.
+\newline
+The AI suggest \href{https://www.alchemy.com/}{Alchemy}/\href{https://infura.io/}{Infura}  (Now a part of MetaMask, Actual address: \href{https://developer.metamask.io/login}{https://developer.metamask.io/login}) 
+\newline
+instead of public node \href{https://rpc.sepolia.org}{https://rpc.sepolia.org} for better reliability and speed.
+\newline
+So use Alchemy for deployment and verification.
+\newline
+\newline
+Use the Infura website to create a free account and get an API key for Sepolia network. 
+\newline
+\newline
+\textbf{Screenshot of the Infura Signup and API Key page:}
+
+
+\begin{itemize}
+\item
+Click Here
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/infura_home.png}
+\end{figure*}
+\item
+Enter your details or use connected account to sign up
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/infura_metamask_signup.png}
+\end{figure*}
+\item
+Go to the DashBoard and create a new API (Press the right upper conner "Create New API Key" button)
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/infura_dashboard.png}
+\end{figure*}
+
+Choose the Ethereum and select the Sepolia network for the project.
+
+Note: The Wrong API End Point will lead to a deployment failure.
+\item
+Use the numbers in the following screenshot in red circle to concatenate the API URL for Sepolia network: \href{https://sepolia.infura.io/v3}{https://sepolia.infura.io/v3/YOUR\_INFURA\_API\_KEY}
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/infura_API_key_number.png}
+\end{figure*}
+\end{itemize}
+
+\textbf{\underline{Remember this API URL, this is very important!}}
+\newline
+\newline
+\newline
+Then, Registrate a Etherscan account for contract verification.
+\newline
+\newline
+\textbf{Screenshot of the Etherscan Signup and API Key page:}
+\begin{itemize}
+\item
+Click Here
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/etherscan_homepage.png}
+\end{figure*}
+\item
+Enter your details or use connected account to sign up
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/etherscan_signup.png}
+\end{figure*}
+\item
+Go to the API Key page and create a new API Key
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/etherscan_dashboard.png}
+\end{figure*}
+\item
+Generate a New API, and look here in the red circle in the following screenshot for your Etherscan API Key. (Follow the instruction 1 to 4 in the screenshot)
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/etherscan_API_key.png}
+\end{figure*}
+\end{itemize}
+
+\textbf{\underline{Still, Remember this API Key, this is very important!}} 
+
+Finally, get your wallet address and private key from Metamask for deployment.
+\newline
+\newline
+\textbf{Screenshot of the Metamask Account Private Key page:}
+\begin{itemize}
+\item
+Open Metamask extension and click the account icon on the top right corner;
+Create a new wallet if you do not have one.
+And the Left Top corner shows your current account address.
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/metamask_wallet_address.png}
+\end{figure*}
+\item
+Click the Right Top corner 3 lines button to open the menu;
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/metamask_detail.png}
+\end{figure*}
+\item
+Then select "Account Details" to open the account details page.
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/metamask_detail_menu.png}
+\end{figure*}
+\item
+Click "Private Key" button,
+enter the password,
+hold a button it specified;
+get your private key.
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/metamask_export_private_key.png}
+\end{figure*}
+\end{itemize}
+
+Use the above information to set the environment variables in the terminal before deployment:
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Environment Variables Setup]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+export SEPOLIA_RPC_URL="https://sepolia.infura.io/v3/YOUR_INFURA_API_KEY"
+export ETHERSCAN_API_KEY="YOUR_ETHERSCAN_API_KEY"
+export DEPLOYER_PRIVATE_KEY="YOUR_METAMASK_PRIVATE_KEY"
+\end{minted}
+\end{tcolorbox}
+
+Finally the code should be ready for deployment and verification.
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Deployment and Verification Command]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+forge script script/DeployAll.s.sol:DeployAll \
+    --rpc-url $SEPOLIA_RPC_URL \
+    --private-key $DEPLOYER_PRIVATE_KEY \
+    --broadcast \
+    --verify \
+    --etherscan-api-key $ETHERSCAN_API_KEY
+\end{minted}
+\end{tcolorbox}
+
+Note that need an extra deploying solidity file "DeployAll.s.sol" in the "script" folder for deploying all four contracts in one run.
+
+It must inherit from "Script" and implement the "run" function to deploy all four contracts one by one.
+\newline
+\newline
+
+Sample code as below:
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=DeployAll.s.sol]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{solidity}
+{./question1/script/DeployAll.s.sol}
+\end{tcolorbox}
+
+Then Finnly, deploy and verify the four fixed contracts on Sepolia testnet using Hardhat and Alchemy.
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Build and Upload Command]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{bash}
+./build_and_upload_to_testnet.sh
+
+
+[⠊] Compiling...
+No files changed, compilation skipped
+[⠊] Compiling...
+[⠑] Compiling 29 files with Solc 0.8.30
+[⠘] Solc 0.8.30 finished in 582.39ms
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  SupplyChainTracking deployed at: 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb
+  RenewableEnergyCredits deployed at: 0x2c2ed7b4f418f9C16F7868faA142423b0303049f
+  DecentralizedTreasuryManagement deployed at: 0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB
+  ThreePartyEscrowSmartContract deployed at: 0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 0.00100626 gwei
+
+Estimated total gas used for script: 9415655
+
+Estimated amount required: 0.0000094745970003 ETH
+
+==========================
+
+##### sepolia
+✅  [Success] Hash: 0x2779872df818fddc3004755c456c37ea6796bbd54c7621c77c3318f9ae9eccf6
+Contract Address: 0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A
+Block: 9681564
+Paid: 0.00000153836808125 ETH (1528813 gas * 0.00100625 gwei)
+
+
+##### sepolia
+✅  [Success] Hash: 0xbc37a740c23ff295be2a7df170123ff81cef3754942886f7d5d6de7a0136eb7f
+Contract Address: 0x2c2ed7b4f418f9C16F7868faA142423b0303049f
+Block: 9681564
+Paid: 0.00000163064120625 ETH (1620513 gas * 0.00100625 gwei)
+
+
+##### sepolia
+✅  [Success] Hash: 0x9c1be0e6aff084c2b5a4bf72d8f32fa4ec69bab37720f1b9838dc55978c3ffa6
+Contract Address: 0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB
+Block: 9681564
+Paid: 0.00000256936579375 ETH (2553407 gas * 0.00100625 gwei)
+
+
+##### sepolia
+✅  [Success] Hash: 0x145f56fabe0a4a818d7df5b0f6642fa202f47917c4f68c7ab6575bf70bf54d19
+Contract Address: 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb
+Block: 9681564
+Paid: 0.0000015497055 ETH (1540080 gas * 0.00100625 gwei)
+
+✅ Sequence #1 on sepolia | Total Paid: 0.00000728808058125 ETH (7242813 gas * avg 0.00100625 gwei)
+                                                                                                                                                                                                                                                                               
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+##
+Start verification for (4) contracts
+Start verifying contract `0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb` deployed on sepolia
+EVM version: prague
+Compiler version: 0.8.30
+Constructor args: 0000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e930000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e930000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e93
+
+Submitting verification for [src/problem1.safe.sol:SupplyChainTracking] 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb.
+Warning: Could not detect deployment: Unable to locate ContractCode at 0x71f5afd0d11c55df58144a62ae32663bb93006eb; waiting 5 seconds before trying again (4 tries remaining)
+
+Submitting verification for [src/problem1.safe.sol:SupplyChainTracking] 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb.
+Warning: Could not detect deployment: Unable to locate ContractCode at 0x71f5afd0d11c55df58144a62ae32663bb93006eb; waiting 5 seconds before trying again (3 tries remaining)
+
+Submitting verification for [src/problem1.safe.sol:SupplyChainTracking] 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb.
+Warning: Could not detect deployment: Unable to locate ContractCode at 0x71f5afd0d11c55df58144a62ae32663bb93006eb; waiting 5 seconds before trying again (2 tries remaining)
+
+Submitting verification for [src/problem1.safe.sol:SupplyChainTracking] 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb.
+Submitted contract for verification:
+        Response: `OK`
+        GUID: `ke5gfwxb5wjq1sbwjgmrpc3fmcddukjspuacd79jz67wuysvwu`
+        URL: https://sepolia.etherscan.io/address/0x71f5afd0d11c55df58144a62ae32663bb93006eb
+Contract verification status:
+Response: `NOTOK`
+Details: `Pending in queue`
+Warning: Verification is still pending...; waiting 15 seconds before trying again (7 tries remaining)
+Contract verification status:
+Response: `OK`
+Details: `Pass - Verified`
+Contract successfully verified
+Start verifying contract `0x2c2ed7b4f418f9C16F7868faA142423b0303049f` deployed on sepolia
+EVM version: prague
+Compiler version: 0.8.30
+Constructor args: 0000000000000000000000000000000000000000000000000000000000000001
+
+Submitting verification for [src/problem2.safe.sol:RenewableEnergyCredits] 0x2c2ed7b4f418f9C16F7868faA142423b0303049f.
+Submitted contract for verification:
+        Response: `OK`
+        GUID: `h9klb9bpuehjhjbs2xiyjcx2sj56knkh914ahdts2ncv3fppl3`
+        URL: https://sepolia.etherscan.io/address/0x2c2ed7b4f418f9c16f7868faa142423b0303049f
+Contract verification status:
+Response: `NOTOK`
+Details: `Pending in queue`
+Warning: Verification is still pending...; waiting 15 seconds before trying again (7 tries remaining)
+Contract verification status:
+Response: `OK`
+Details: `Pass - Verified`
+Contract successfully verified
+Start verifying contract `0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB` deployed on sepolia
+EVM version: prague
+Compiler version: 0.8.30
+
+Submitting verification for [src/problem3.safe.sol:DecentralizedTreasuryManagement] 0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB.
+Submitted contract for verification:
+        Response: `OK`
+        GUID: `xmdva5cikr4wu7uabgg1bperxv12ylmhkirpweryyyh2pxj6cu`
+        URL: https://sepolia.etherscan.io/address/0xe8636ba3ed7cb0e0008d24d443ee0178ffd250ab
+Contract verification status:
+Response: `NOTOK`
+Details: `Pending in queue`
+Warning: Verification is still pending...; waiting 15 seconds before trying again (7 tries remaining)
+Contract verification status:
+Response: `OK`
+Details: `Pass - Verified`
+Contract successfully verified
+Start verifying contract `0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A` deployed on sepolia
+EVM version: prague
+Compiler version: 0.8.30
+Constructor args: 0000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e930000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e930000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e93
+
+Submitting verification for [src/problem4.safe.sol:ThreePartyEscrowSmartContract] 0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A.
+Submitted contract for verification:
+        Response: `OK`
+        GUID: `uhhkszhmye4bjzvmabfv6yqhuc7duscvqvhezasih86cvweiv2`
+        URL: https://sepolia.etherscan.io/address/0xf7c32183ae1f87f583b7ef3b6eea3ad17aa53a7a
+Contract verification status:
+Response: `NOTOK`
+Details: `Pending in queue`
+Warning: Verification is still pending...; waiting 15 seconds before trying again (7 tries remaining)
+Contract verification status:
+Response: `OK`
+Details: `Pass - Verified`
+Contract successfully verified
+All (4) contracts were verified!
+
+Transactions saved to: /media/byron/Storage/Lectures HKUST 课程 —— SEM1 2025下/CSIT5760 (L1) - Blockchain and Smart Contracts/HMWK/HMWK2/foundry_test/broadcast/DeployAll.s.sol/11155111/run-latest.json
+
+Sensitive values saved to: /media/byron/Storage/Lectures HKUST 课程 —— SEM1 2025下/CSIT5760 (L1) - Blockchain and Smart Contracts/HMWK/HMWK2/foundry_test/cache/DeployAll.s.sol/11155111/run-latest.json
+
+All contracts deployed and verified on Sepolia testnet.
+\end{minted}
+\end{tcolorbox}
+
+
+
+\subsubsection*{✅ The URL of the Deployed Contracts (Sepolia Testnet)}
+\begin{itemize}
+  \item \href{https://sepolia.etherscan.io/address/0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb#code}{SupplyChainTracking} \\
+        \texttt{0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb}
+
+  \item \href{https://sepolia.etherscan.io/address/0x2c2ed7b4f418f9C16F7868faA142423b0303049f#code}{RenewableEnergyCredits} \\
+        \texttt{0x2c2ed7b4f418f9C16F7868faA142423b0303049f}
+
+  \item \href{https://sepolia.etherscan.io/address/0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB#code}{DecentralizedTreasuryManagement} \\
+        \texttt{0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB}
+
+  \item \href{https://sepolia.etherscan.io/address/0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A#code}{ThreePartyEscrowSmartContract} \\
+        \texttt{0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A}
+\end{itemize}
+
+\subsubsection*{DeployOutput:}
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=DeployOutput.txt]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{text}
+{./question1/script/deploy_output.txt}
+\end{tcolorbox}
+
+\subsubsection*{Verification Screenshots:}
+
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/problem1_verification.png}
+\caption{SupplyChainTracking Verification}
+\end{figure*}
+
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/problem2_verification.png}
+\caption{RenewableEnergyCredits Verification}
+\end{figure*}
+
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/problem3_verification.png}
+\caption{DecentralizedTreasuryManagement Verification}
+\end{figure*}
+
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]{./img/problem4_verification.png}
+\caption{ThreePartyEscrowSmartContract Verification}
+\end{figure*}
+
+
+\section*{Question 2}
+Everything is inside the code comments.
+
+It is much more easy to read and understand with code together.
+
+So the explaination will not be repeated here.
+
+\subsection*{Sub question (a)}
+
+\textbf{File:} InfluencerNFT.sol
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=InfluencerNFT.sol]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{solidity}
+{./question2/src/InfluencerNFT.sol}
+\end{tcolorbox}
+ 
+
+\textbf{File:} ReputationManager.sol
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=ReputationManager.sol]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{solidity}
+{./question2/src/ReputationManager.sol}
+\end{tcolorbox}
+
+
+\textbf{File:} FanToken.sol
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=FanToken.sol]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{solidity}
+{./question2/src/FanToken.sol}
+\end{tcolorbox}
+
+\subsection*{Sub question (b)}
+Therefore, use the following script publish the contract onto the testnet sepolia of the Ethereum:
+
+Use \mintinline{solidity}|vm.startBroadcast();|;
+\newline
+and \mintinline{solidity}|vm.stopBroadcast();|
+\newline
+to do things on the Real chain and stop doing things on the real chain.
+\newline
+\textbf{Note:} Normally, all operation are doing locally, not on the public real chain.
+
+
+Therefore, the script for Make a broadcast entity generation of solidity is:
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=DeployReputationManager.s.sol]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{solidity}
+{./question2/script/DeployAll.s.sol}
+\end{tcolorbox}
+
+And the deployment command for bash on linux is:
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Deployment Command]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{bash}
+{./question2/script/build_and_upload_to_testnet.sh}
+\end{tcolorbox}
+
+And the output is:
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Deployment Output]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{bash}
+{./question2/script/deploy_output.txt}
+\end{tcolorbox}
+
+The above output means the deployment is successful.
+
+
+Therefore, the testnet Address: 👉
+\begin{itemize}
+  \item \textbf{InfluencerNFT} — \href{https://sepolia.etherscan.io/address/0x51159Ce405F42127Beaee9c0E2Cb98885006002C#code}{Etherscan交互}
+  \item \textbf{ReputationManager} — \href{https://sepolia.etherscan.io/address/0x95E18E5bc182d568dD7f3dEc8AdC8A7cB0B0ea56#code}{Etherscan交互}
+  \item \textbf{FanToken} — \href{https://sepolia.etherscan.io/address/0xE0DDF8AEfC275e5ACE8ADC07118307A24796792C#code}{Etherscan交互}
+\end{itemize}
+
+
+A sample json file for metadata of a creator is as below:
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Sample Creator Metadata JSON]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{json}
+{./question2/data/creator.json}
+\end{tcolorbox}
+
+\textbf{Note:} After searching by the AI and Searching Engine, that most IPFS services does not provide free file upload.
+
+
+\subsection*{Sub question (c)}
+
+Business Logic:
+
+\begin{enumerate}
+    \item
+Creator Register By Address and URI.
+\newline
+(Only 1 Register per Address is allowed.)
+\newline
+    \item
+The administrator can update the score of each creator.
+\newline
+(Only the administrator can do this action.)
+\newline
+    \item
+The score is used to determine the tier of the creator.
+\newline
+The tier is determined by the score range:
+\newline
+Classified into 4 tiers:
+\begin{enumerate}    
+    \item No Tier
+    \item Bronze
+    \item Silver
+    \item Gold 
+\end{enumerate}
+These are set when the contract is deployed.
+\newline
+I put:
+\begin{enumerate}    
+    \item No Tier: 0 - 99
+    \item Bronze: 100 - 199 (Threshold = 100)
+    \item Silver: 200 - 299 (Threshold = 200)
+    \item Gold: 300 and above (Threshold = 300)
+\end{enumerate}
+\end{enumerate}
+
+\begin{enumerate}
+    \item The deployer is the administrator in this case.
+    \newline
+The deployer can also add more administrators by address.
+    \newline
+    \item The creators can view their score and ranking.
+    \newline
+    \item Event will be emitted when a creator is registered score is updated, or the tier is changed after score update.
+\newline
+    \item The Administrator can mint Fan Tokens and distribute them to the fans.
+\newline
+The Creators can also mint Fan Tokens and distribute them to their fans based on their unique NFT.
+\newline
+\underline{Note:} These 2 types of "mining" operation requires different authorization checks.
+\newline
+    \item The Fans can burn their Fan Tokens to boost the score of their favorite creators.
+The Fans can burn their Fan Tokens to boost the score of their favorite creators.
+\newline
+The boost amount is equal to the number of tokens burned.
+    \item Different Events like "CreatorRegistered", "ScoreUpdated", "TierChanged", "Boosted" or "AirdropClaimed" will be emitted for actions, this helps the outer program to track and respond to these changes effectively.
+\newline
+These also increase the transparency of the contract's operations.
+\end{enumerate}
+
+
+\subsection*{Sub question (d)}
+
+Note that solidity cannot directly generate CSV files.
+
+It can only emit events that can be captured by an off-chain service or script to generate the CSV file.
+
+Normally, in testcases, the foundry use the following code to capture events; then log them into the colsole.
+\newline
+With the output in the console, it can be redirected to a CSV file using shell redirection or other scripting methods.
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Event Capture Template]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{solidity}
+import {console} form "forge-std/console.sol";
+import {Vm} form "forge-std/Vm.sol";
+
+Vm vm = Vm(HEVM_ADDRESS);
+
+// The value of Event
+// true means: indexed, false means non-indexed
+// it totally support 5 parameters
+// 4 indexed parameters + 1 non-indexed parameter
+vm.expectEmit(true, true, true, true);
+
+console.log("Log message");
+\end{minted}
+\end{tcolorbox}
+
+To check the detail, there is a template bellow: 
+
+(use \mintinline{solidity}|vm.recordLogs();| and \mintinline{solidity}|Vm.Log[] memory logs = vm.getRecordedLogs();| to capture and decode the event logs.)
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Event Decode Template]
+\begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{solidity}
+vm.recordLogs();
+
+// START Test FUNCTION----------------------
+// Deposit Ether into the DAO treasury
+(bool success, ) = address(dtm).call{value: depositAmount}("");
+require(success, "Ether deposit failed");
+// FINISH Test FUNCTION----------------------
+
+Vm.Log[] memory logs = vm.getRecordedLogs();
+// check log == TreasuryBalanceReceived(address donator, uint256 amount);
+
+bool found = false;
+for (uint i = 0; i < logs.length; i++) {
+    Vm.Log memory log = logs[i];
+    // The first topic is the event signature
+    bytes32 eventSignature = keccak256("TreasuryBalanceReceived(address,uint256)");
+    if (log.topics[0] == eventSignature) {
+        found = true;
+        // Decode the event data
+        (address donator, uint256 amount) = abi.decode(log.data, (address, uint));
+        assertEq(donator, address(this));
+        assertEq(amount, depositAmount);
+        break;
+    }
+}
+assertEq(found, true);
+\end{minted}
+\end{tcolorbox}
+
+On web3.js or ethers.js, you can listen to the events emitted by the smart contract and write them to a CSV file.
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Event Listener and CSV Writer Template]
+    \begin{minted}[breaklines=true, breakanywhere=true,fontsize=\small]{javascript}
+    // initialize contract and writer
+    const contract = new ethers.Contract(contractAddress, contractABI, provider);
+    const fs = require('fs');
+    const writer = fs.createWriteStream('boosted_events.csv');
+
+    writer.write('timestamp,creator,fan,amount\n'); // CSV header
+
+    contract.on("Boosted", (fan, creator, amount) => {
+        writer.write(`${Date.now()},${creator},${fan},${amount}\n`);
+    });
+    \end{minted}
+\end{tcolorbox}
+
+
+
+Since there is a huge flexibility, just assume the CSV file's format.
+
+Assume we are listening the event "AirdropApproved(creator, fan, amount);"
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Example CSV Data]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{output}
+{./question2/tools/example.csv}
+\end{tcolorbox}
+
+The python code template should be:
+
+\begin{tcolorbox}[breakable,colback=yellow!10!white,colframe=yellow!50!black,title=Python Code for Influence Growth Plot]
+\inputminted[breaklines=true, breakanywhere=true, fontsize=\small]{python}
+{./question2/tools/generate_matplotlib.py}
+\end{tcolorbox}
+
+
+The output of the example csv data should be like below:
+\begin{figure*}[H]
+\includegraphics[width=0.8\textwidth]
+{./img/matplotlib_output.png}
+\caption{Influence Growth Plot}
+\end{figure*}
+
+\newpage
+\section*{Question 3}
+Everything is inside the Jupyter Notebook file.
+\end{document}

@@ -1,0 +1,24 @@
+   ✘ test purchase with insufficient balance (208 ms)
+     Message: cannot estimate gas; transaction may fail or may require manual gas limit [ See: https://links.ethers.org/v5-errors-UNPREDICTABLE_GAS_LIMIT ] (error={}, method="estimateGas", transaction={"from":"0xAb8483F64d9C6d1EcF9b849Ae677dD3315835cb2","to":"0xC3Ba5050Ec45990f76474163c5bA673c244aaECA","data":"0xe3305bd300000000000000000000000078731d3ca6b7e34ac0f824c42a7cc18a495cabab00000000000000000000000000000000000000000000000000000000000000c8","accessList":null}, code=UNPREDICTABLE_GAS_LIMIT, version=providers/5.8.0)    
+
+it("test purchase with insufficient balance", async function () {
+    await ectPlatform.registerProducer(producer1.address);
+    const ectPlatformAsProducer = ectPlatform.connect(producer1);
+    await ectPlatformAsProducer.mintCredits(100); // Only mint 100
+    await ectPlatformAsProducer.approveBuyer(buyer1.address, 200); // Approve 200
+    
+    const ectPlatformAsBuyer = ectPlatform.connect(buyer1);
+    const price = await ectPlatform.calculatePrice(200); // Try to buy 200
+    
+    await expect(ectPlatformAsBuyer.buyCredits(200, producer1.address, { value: price }))
+        .to.be.revertedWith("source company does not have enough credits");
+    });
+
+mint 100 credits but approve 200 credits, this is not allowed in contract. delete require balance of self to be larger than approvement value. this is like a promise. real check is at the buyCredits() funcion to check if the producer has enough balance.  
+fix==> 
+
+    function approveBuyer(address buyer, uint256 amount) public onlyProducer{
+	//require(balance[msg.sender]>=amount,"Insufficient balance to approve");
+        require(buyer != address(0),"Cannot approve zero address");
+        allowance[msg.sender][buyer] = amount;
+    }

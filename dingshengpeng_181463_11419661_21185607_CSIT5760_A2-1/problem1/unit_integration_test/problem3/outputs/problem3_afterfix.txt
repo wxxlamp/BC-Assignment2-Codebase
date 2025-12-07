@@ -1,0 +1,109 @@
+running tests/test.js ...
+RUNS tests/test.js....
+ Governance_Token
+   ✓ should deploy with correct initial values (44 ms)
+   ✓ should transfer tokens between users (86 ms)
+   ✓ should approve and transferFrom correctly (136 ms)
+   ✓ should mint new tokens by owner (59 ms)
+   ✓ should burn tokens by owner (69 ms)
+null
+   ✓ should prevent non-owner from minting (18 ms)
+null
+   ✓ should prevent non-owner from burning (15 ms)
+null
+   ✓ should prevent transfer to zero address (13 ms)
+null
+   ✓ should prevent transfer with insufficient balance (14 ms)
+ Treasury
+   ✓ should deploy with correct initial values (129 ms)
+   ✓ should create transfer proposal (183 ms)
+   ✓ should handle voting process (227 ms)
+   ✓ should execute transfer when threshold is met (219 ms)
+   ✓ should handle delegate voting (288 ms)
+   ✓ should change owner (128 ms)
+   ✓ should add shared funds (149 ms)
+null
+   ✓ should prevent non-owner from changing owner (136 ms)
+null
+   ✓ should prevent creating proposal with zero amount (118 ms)
+null
+   ✓ should prevent creating proposal with insufficient funds (157 ms)
+null
+   ✓ should prevent voting without tokens (161 ms)
+null
+   ✓ should prevent double voting (261 ms)
+   ✓ should handle multiple proposals (346 ms)
+   ✓ should not execute transfer without majority (156 ms)
+   ✓ should not execute transfer with majority against (148 ms)
+   ✓ should handle complex delegation scenarios (283 ms)
+ Treasury - Integration Tests
+=== Complete Governance test===
+1. Distribute governance tokens
+User 1 tokens:
+300
+User 2 tokens:
+200
+User 3 tokens:
+100
+Create funding proposal
+Proposal created with ID: 1
+vote process
+User 1 voted: FOR
+User 2 delegated voting to User 3
+User 3 voted: FOR (for themselves and User 2)
+Check voting results
+Proposal:
+Community funding for development
+Recipient:
+0x617F2E2fD72FD9D5503197092aC168c91465E7f2
+Amount:
+0.02
+ETH
+For votes:
+600
+Against votes:
+0
+Executed:
+true
+Verify execution
+Recipient balance:
+100.023
+ETH
+treasury balance:
+0.03
+ETH
+========================== Test Completed =================
+   ✓ should handle complete governance test (446 ms)
+===================== Multiple Proposal==================
+Creat multiple proposals
+Create 3 proposals
+Completed voting on all proposals
+Proposal1 For:
+400
+Against:
+300
+Proposal2 For:
+300
+Against:
+400
+Proposal3 For:
+400
+Against:
+300
+================ Test Completed ===============
+   ✓ should handle multiple proposal (504 ms)
+=================== Treasury Fund Management ===================
+Initial treasury balance:
+0.05
+ETH
+Balance after adding funds:
+0.06
+ETH
+Final treasury balance:
+0.045
+ETH
+=================== Test Completed ====================
+   ✓ should handle treasury fund management (226 ms)
+Passed: 28
+Failed: 0
+Time Taken: 10509 ms

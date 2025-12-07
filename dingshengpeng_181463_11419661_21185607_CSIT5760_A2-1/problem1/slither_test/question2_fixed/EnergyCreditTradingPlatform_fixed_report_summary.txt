@@ -1,0 +1,115 @@
+================================================================================
+SLITHER ANALYSIS RESULTS SUMMARY
+================================================================================
+
+OVERVIEW:
+  Analysis Status: SUCCESS
+  Total Detectors: 20
+  Total Contracts: 0
+  Total Issues: 20
+
+ISSUES BY SEVERITY:
+  Informational: 19
+  Optimization: 1
+
+COMPILER INFORMATION:
+  Version: Unknown
+  Optimized: No
+
+INFORMATIONAL SEVERITY ISSUES (19):
+  1. boolean-equal
+     Description: ECT_Platform.unregisterProducer(address) (EnergyCreditTradingPlatform_fixed.sol#82-93) compares to a boolean constant:
+	-require(bool,string)(authorized_companies[_company] == true,not registered) (EnergyCreditTradingPlatform_fixed.sol#83)
+
+     Confidence: High
+  2. boolean-equal
+     Description: ECT_Platform.onlyProducer() (EnergyCreditTradingPlatform_fixed.sol#25-28) compares to a boolean constant:
+	-require(bool,string)(authorized_companies[msg.sender] == true,Caller is not an authorized producer) (EnergyCreditTradingPlatform_fixed.sol#26)
+
+     Confidence: High
+  3. boolean-equal
+     Description: ECT_Platform.registerProducer(address) (EnergyCreditTradingPlatform_fixed.sol#75-81) compares to a boolean constant:
+	-require(bool,string)(authorized_companies[_company] == false,already registered) (EnergyCreditTradingPlatform_fixed.sol#76)
+
+     Confidence: High
+  4. boolean-equal
+     Description: ECT_Platform.buyCredits(uint256,address) (EnergyCreditTradingPlatform_fixed.sol#139-169) compares to a boolean constant:
+	-require(bool,string)(authorized_companies[from] == true,not authorized company) (EnergyCreditTradingPlatform_fixed.sol#146)
+
+     Confidence: High
+  5. costly-loop
+     Description: ECT_Platform.unregisterProducer(address) (EnergyCreditTradingPlatform_fixed.sol#82-93) has costly operations inside a loop:
+	- producers.pop() (EnergyCreditTradingPlatform_fixed.sol#89)
+
+     Confidence: Medium
+  6. solc-version
+     Description: Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (EnergyCreditTradingPlatform_fixed.sol#2)
+
+     Confidence: High
+  7. low-level-calls
+     Description: Low level call in ECT_Platform.buyCredits(uint256,address) (EnergyCreditTradingPlatform_fixed.sol#139-169):
+	- (success,None) = address(from).call{value: totalPrice}() (EnergyCreditTradingPlatform_fixed.sol#157)
+	- (refundSuccess,None) = address(msg.sender).call{value: refund}() (EnergyCreditTradingPlatform_fixed.sol#164)
+
+     Confidence: High
+  8. naming-convention
+     Description: Variable ECT_Platform.enery_unit (EnergyCreditTradingPlatform_fixed.sol#16) is not in mixedCase
+
+     Confidence: High
+  9. naming-convention
+     Description: Contract ECT_Platform (EnergyCreditTradingPlatform_fixed.sol#4-227) is not in CapWords
+
+     Confidence: High
+  10. naming-convention
+     Description: Parameter ECT_Platform.unregisterProducer(address)._company (EnergyCreditTradingPlatform_fixed.sol#82) is not in mixedCase
+
+     Confidence: High
+  11. naming-convention
+     Description: Parameter ECT_Platform.registerProducer(address)._company (EnergyCreditTradingPlatform_fixed.sol#75) is not in mixedCase
+
+     Confidence: High
+  12. naming-convention
+     Description: Variable ECT_Platform.redeemed_counter (EnergyCreditTradingPlatform_fixed.sol#54) is not in mixedCase
+
+     Confidence: High
+  13. naming-convention
+     Description: Parameter ECT_Platform.getBalance(address)._address (EnergyCreditTradingPlatform_fixed.sol#179) is not in mixedCase
+
+     Confidence: High
+  14. naming-convention
+     Description: Parameter ECT_Platform.transferOwner(address)._newOwner (EnergyCreditTradingPlatform_fixed.sol#68) is not in mixedCase
+
+     Confidence: High
+  15. naming-convention
+     Description: Variable ECT_Platform.authorized_companies (EnergyCreditTradingPlatform_fixed.sol#50) is not in mixedCase
+
+     Confidence: High
+  16. naming-convention
+     Description: Variable ECT_Platform.issued_counter (EnergyCreditTradingPlatform_fixed.sol#60) is not in mixedCase
+
+     Confidence: High
+  17. naming-convention
+     Description: Variable ECT_Platform.credit_price_unit (EnergyCreditTradingPlatform_fixed.sol#17) is not in mixedCase
+
+     Confidence: High
+  18. naming-convention
+     Description: Variable ECT_Platform.sold_counter (EnergyCreditTradingPlatform_fixed.sol#57) is not in mixedCase
+
+     Confidence: High
+  19. too-many-digits
+     Description: ECT_Platform.constructor() (EnergyCreditTradingPlatform_fixed.sol#38-46) uses literals with too many digits:
+	- credit_price_unit = 1000000 (EnergyCreditTradingPlatform_fixed.sol#41)
+
+     Confidence: Medium
+
+OPTIMIZATION SEVERITY ISSUES (1):
+  1. immutable-states
+     Description: ECT_Platform.enery_unit (EnergyCreditTradingPlatform_fixed.sol#16) should be immutable 
+
+     Confidence: High
+

@@ -1,0 +1,41 @@
+{
+  "name": "Alice - Gaming Creator",
+  "description": "Professional gaming content creator specializing in strategy games and esports commentary. Building a community of passionate gamers.",
+  "image": "ipfs://QmAliceAvatar123/avatar.png",
+  "external_url": "https://alice-gaming.example.com",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Gaming"
+    },
+    {
+      "trait_type": "Specialization",
+      "value": "Strategy Games"
+    },
+    {
+      "trait_type": "Content Type",
+      "value": "Live Streams & Tutorials"
+    },
+    {
+      "trait_type": "Platform",
+      "value": "Multi-Platform"
+    },
+    {
+      "trait_type": "Language",
+      "value": "English"
+    },
+    {
+      "trait_type": "Registration Date",
+      "value": "2025-11-09"
+    }
+  ],
+  "properties": {
+    "creator_type": "Gaming",
+    "verified": true,
+    "social_links": {
+      "twitter": "@alice_gaming",
+      "discord": "alice_gaming#1234",
+      "youtube": "AliceGamingChannel"
+    }
+  }
+}

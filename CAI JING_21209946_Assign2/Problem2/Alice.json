@@ -1,0 +1,28 @@
+{
+    "name": "Alice",
+    "description": "The creator Alice avator photo",
+    "external_url": "https://pinata.cloud/",
+    "image": "ipfs://bafkreifw2zwyv3jseyxpp3klmiy6pfvgepqchpr4p7alxlc5a35hkjjh6m",
+    "image_url": "https://ipfs.io/ipfs/bafkreifw2zwyv3jseyxpp3klmiy6pfvgepqchpr4p7alxlc5a35hkjjh6m",
+    "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Music"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Bronze"
+    },
+    {
+      "trait_type": "Influence Score",
+      "value": 0,
+      "display_type": "number"
+    },
+    {
+      "trait_type": "Registration Date",
+      "value": "2024-01-15",
+      "display_type": "date"
+    }
+  ]
+}
+

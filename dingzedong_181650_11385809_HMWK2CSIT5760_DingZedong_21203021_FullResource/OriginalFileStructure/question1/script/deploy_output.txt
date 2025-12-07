@@ -1,0 +1,151 @@
+./build_and_upload_to_testnet.sh                                                                                                                                                                                                                                             ─╯
+[⠊] Compiling...
+No files changed, compilation skipped
+[⠊] Compiling...
+[⠑] Compiling 29 files with Solc 0.8.30
+[⠘] Solc 0.8.30 finished in 582.39ms
+Compiler run successful!
+Script ran successfully.
+
+== Logs ==
+  SupplyChainTracking deployed at: 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb
+  RenewableEnergyCredits deployed at: 0x2c2ed7b4f418f9C16F7868faA142423b0303049f
+  DecentralizedTreasuryManagement deployed at: 0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB
+  ThreePartyEscrowSmartContract deployed at: 0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A
+
+## Setting up 1 EVM.
+
+==========================
+
+Chain 11155111
+
+Estimated gas price: 0.00100626 gwei
+
+Estimated total gas used for script: 9415655
+
+Estimated amount required: 0.0000094745970003 ETH
+
+==========================
+
+##### sepolia
+✅  [Success] Hash: 0x2779872df818fddc3004755c456c37ea6796bbd54c7621c77c3318f9ae9eccf6
+Contract Address: 0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A
+Block: 9681564
+Paid: 0.00000153836808125 ETH (1528813 gas * 0.00100625 gwei)
+
+
+##### sepolia
+✅  [Success] Hash: 0xbc37a740c23ff295be2a7df170123ff81cef3754942886f7d5d6de7a0136eb7f
+Contract Address: 0x2c2ed7b4f418f9C16F7868faA142423b0303049f
+Block: 9681564
+Paid: 0.00000163064120625 ETH (1620513 gas * 0.00100625 gwei)
+
+
+##### sepolia
+✅  [Success] Hash: 0x9c1be0e6aff084c2b5a4bf72d8f32fa4ec69bab37720f1b9838dc55978c3ffa6
+Contract Address: 0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB
+Block: 9681564
+Paid: 0.00000256936579375 ETH (2553407 gas * 0.00100625 gwei)
+
+
+##### sepolia
+✅  [Success] Hash: 0x145f56fabe0a4a818d7df5b0f6642fa202f47917c4f68c7ab6575bf70bf54d19
+Contract Address: 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb
+Block: 9681564
+Paid: 0.0000015497055 ETH (1540080 gas * 0.00100625 gwei)
+
+✅ Sequence #1 on sepolia | Total Paid: 0.00000728808058125 ETH (7242813 gas * avg 0.00100625 gwei)
+                                                                                                                                                                                                                                                                               
+
+==========================
+
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+##
+Start verification for (4) contracts
+Start verifying contract `0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb` deployed on sepolia
+EVM version: prague
+Compiler version: 0.8.30
+Constructor args: 0000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e930000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e930000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e93
+
+Submitting verification for [src/problem1.safe.sol:SupplyChainTracking] 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb.
+Warning: Could not detect deployment: Unable to locate ContractCode at 0x71f5afd0d11c55df58144a62ae32663bb93006eb; waiting 5 seconds before trying again (4 tries remaining)
+
+Submitting verification for [src/problem1.safe.sol:SupplyChainTracking] 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb.
+Warning: Could not detect deployment: Unable to locate ContractCode at 0x71f5afd0d11c55df58144a62ae32663bb93006eb; waiting 5 seconds before trying again (3 tries remaining)
+
+Submitting verification for [src/problem1.safe.sol:SupplyChainTracking] 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb.
+Warning: Could not detect deployment: Unable to locate ContractCode at 0x71f5afd0d11c55df58144a62ae32663bb93006eb; waiting 5 seconds before trying again (2 tries remaining)
+
+Submitting verification for [src/problem1.safe.sol:SupplyChainTracking] 0x71F5aFd0d11c55DF58144a62Ae32663Bb93006eb.
+Submitted contract for verification:
+        Response: `OK`
+        GUID: `ke5gfwxb5wjq1sbwjgmrpc3fmcddukjspuacd79jz67wuysvwu`
+        URL: https://sepolia.etherscan.io/address/0x71f5afd0d11c55df58144a62ae32663bb93006eb
+Contract verification status:
+Response: `NOTOK`
+Details: `Pending in queue`
+Warning: Verification is still pending...; waiting 15 seconds before trying again (7 tries remaining)
+Contract verification status:
+Response: `OK`
+Details: `Pass - Verified`
+Contract successfully verified
+Start verifying contract `0x2c2ed7b4f418f9C16F7868faA142423b0303049f` deployed on sepolia
+EVM version: prague
+Compiler version: 0.8.30
+Constructor args: 0000000000000000000000000000000000000000000000000000000000000001
+
+Submitting verification for [src/problem2.safe.sol:RenewableEnergyCredits] 0x2c2ed7b4f418f9C16F7868faA142423b0303049f.
+Submitted contract for verification:
+        Response: `OK`
+        GUID: `h9klb9bpuehjhjbs2xiyjcx2sj56knkh914ahdts2ncv3fppl3`
+        URL: https://sepolia.etherscan.io/address/0x2c2ed7b4f418f9c16f7868faa142423b0303049f
+Contract verification status:
+Response: `NOTOK`
+Details: `Pending in queue`
+Warning: Verification is still pending...; waiting 15 seconds before trying again (7 tries remaining)
+Contract verification status:
+Response: `OK`
+Details: `Pass - Verified`
+Contract successfully verified
+Start verifying contract `0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB` deployed on sepolia
+EVM version: prague
+Compiler version: 0.8.30
+
+Submitting verification for [src/problem3.safe.sol:DecentralizedTreasuryManagement] 0xe8636Ba3ED7cB0e0008D24D443eE0178Ffd250AB.
+Submitted contract for verification:
+        Response: `OK`
+        GUID: `xmdva5cikr4wu7uabgg1bperxv12ylmhkirpweryyyh2pxj6cu`
+        URL: https://sepolia.etherscan.io/address/0xe8636ba3ed7cb0e0008d24d443ee0178ffd250ab
+Contract verification status:
+Response: `NOTOK`
+Details: `Pending in queue`
+Warning: Verification is still pending...; waiting 15 seconds before trying again (7 tries remaining)
+Contract verification status:
+Response: `OK`
+Details: `Pass - Verified`
+Contract successfully verified
+Start verifying contract `0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A` deployed on sepolia
+EVM version: prague
+Compiler version: 0.8.30
+Constructor args: 0000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e930000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e930000000000000000000000005e7804f0ccdcc235bd5930b0bb801ff003cf1e93
+
+Submitting verification for [src/problem4.safe.sol:ThreePartyEscrowSmartContract] 0xf7c32183Ae1F87f583b7EF3b6eEa3aD17aa53A7A.
+Submitted contract for verification:
+        Response: `OK`
+        GUID: `uhhkszhmye4bjzvmabfv6yqhuc7duscvqvhezasih86cvweiv2`
+        URL: https://sepolia.etherscan.io/address/0xf7c32183ae1f87f583b7ef3b6eea3ad17aa53a7a
+Contract verification status:
+Response: `NOTOK`
+Details: `Pending in queue`
+Warning: Verification is still pending...; waiting 15 seconds before trying again (7 tries remaining)
+Contract verification status:
+Response: `OK`
+Details: `Pass - Verified`
+Contract successfully verified
+All (4) contracts were verified!
+
+Transactions saved to: /media/byron/Storage/Lectures HKUST 课程 —— SEM1 2025下/CSIT5760 (L1) - Blockchain and Smart Contracts/HMWK/HMWK2/foundary_test/broadcast/DeployAll.s.sol/11155111/run-latest.json
+
+Sensitive values saved to: /media/byron/Storage/Lectures HKUST 课程 —— SEM1 2025下/CSIT5760 (L1) - Blockchain and Smart Contracts/HMWK/HMWK2/foundary_test/cache/DeployAll.s.sol/11155111/run-latest.json
+
+All contracts deployed and verified on Sepolia testnet.

@@ -1,0 +1,41 @@
+{
+  "name": "Bob - Digital Artist",
+  "description": "NFT artist creating unique digital artworks. Exploring the intersection of traditional art and blockchain technology.",
+  "image": "ipfs://QmBobAvatar456/avatar.png",
+  "external_url": "https://bob-art.example.com",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Art"
+    },
+    {
+      "trait_type": "Specialization",
+      "value": "Digital Illustration"
+    },
+    {
+      "trait_type": "Content Type",
+      "value": "NFT Collections"
+    },
+    {
+      "trait_type": "Style",
+      "value": "Abstract & Surreal"
+    },
+    {
+      "trait_type": "Medium",
+      "value": "Digital"
+    },
+    {
+      "trait_type": "Registration Date",
+      "value": "2025-11-09"
+    }
+  ],
+  "properties": {
+    "creator_type": "Art",
+    "verified": true,
+    "social_links": {
+      "twitter": "@bob_artist",
+      "instagram": "bob_digital_art",
+      "opensea": "bob-art-collection"
+    }
+  }
+}

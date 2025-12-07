@@ -1,0 +1,159 @@
+[dotenv@17.2.3] injecting env (3) from .env -- tip: 🔐 encrypt with Dotenvx: https://dotenvx.com
+[dotenv@17.2.3] injecting env (0) from .env -- tip: 🗂️ backup and recover secrets: https://dotenvx.com/ops
+================================================================================
+DEPLOYING ALL CONTRACTS TO SEPOLIA TESTNET
+================================================================================
+
+
+Deployer address: 0x293B38d10A34eE4CDf1933DEe4F648525aBCa45E
+Deployer balance: 0.043802961878653445 ETH
+
+⚠️  WARNING: Low balance! You may need more Sepolia ETH.
+   Get free Sepolia ETH from: https://sepoliafaucet.com/
+
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1️⃣  DEPLOYING SUPPLY CHAIN SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+Deploying SupplyChainToken...
+✅ SupplyChainToken: 0xc4E525a53F722Ad201AEA34ce83BB8BF90D8F83f 
+
+Deploying SupplyChain...
+❌ Error deploying SupplyChain system: execution reverted: All participant addresses must be unique 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2️⃣  DEPLOYING ENERGY CREDIT SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+Deploying EnergyCredit...
+✅ EnergyCredit: 0x61511937DBe302f59ee0ed03924154ed5f3B6249 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3️⃣  DEPLOYING TREASURY GOVERNANCE SYSTEM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+Deploying GovernanceToken...
+✅ GovernanceToken: 0x7E6D10A3C2081C5A7c3F433733D7b75B0590212D 
+
+Deploying DecentralizedTreasury...
+❌ Error deploying Treasury system: in-flight transaction limit reached for delegated accounts 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4️⃣  DEPLOYING THREE PARTY ESCROW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+Deploying ThreePartyEscrow...
+❌ Error deploying ThreePartyEscrow: execution reverted: Buyer and seller must be different 
+
+📄 Deployment info saved to deployments.json
+
+================================================================================
+DEPLOYMENT SUMMARY
+================================================================================
+
+
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "timestamp": "2025-12-01T09:26:49.160Z",
+  "deployer": "0x293B38d10A34eE4CDf1933DEe4F648525aBCa45E",
+  "contracts": {
+    "energyCredit": {
+      "EnergyCredit": "0x61511937DBe302f59ee0ed03924154ed5f3B6249"
+    }
+  }
+}
+
+
+================================================================================
+ETHERSCAN LINKS
+================================================================================
+
+
+ENERGYCREDIT:
+  EnergyCredit: https://sepolia.etherscan.io/address/0x61511937DBe302f59ee0ed03924154ed5f3B6249
+
+================================================================================
+VERIFYING CONTRACTS ON ETHERSCAN
+================================================================================
+
+
+⏳ Waiting for block confirmations before verification...
+
+Starting verification process...
+
+✅ Verification complete (or run individual deploy scripts for detailed verification)
+
+🎉 ALL DEPLOYMENTS COMPLETE!
+
+[dotenv@17.2.3] injecting env (3) from .env -- tip: ⚙️  write to custom object with { processEnv: myObject }
+[dotenv@17.2.3] injecting env (0) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+Deploying remaining contracts to Sepolia...
+
+Deployer: 0x293B38d10A34eE4CDf1933DEe4F648525aBCa45E
+Balance: 0.042965085971807728 ETH
+
+1. Deploying SupplyChain...
+✅ SupplyChain: 0xC1Cf914ea1Cd00f0E52023e70Abb75273E085Fe4 
+
+2. Deploying DecentralizedTreasury...
+✅ DecentralizedTreasury: 0x3D826aAc4CF8e0e5c7150574337EE169D1e97bd3 
+
+3. Deploying ThreePartyEscrow...
+✅ ThreePartyEscrow: 0x141792e2E64E95e2312519d5F5C8c128F1B99D42 
+
+
+📊 Deployment Summary:
+{
+  "SupplyChain": "0xC1Cf914ea1Cd00f0E52023e70Abb75273E085Fe4",
+  "DecentralizedTreasury": "0x3D826aAc4CF8e0e5c7150574337EE169D1e97bd3",
+  "ThreePartyEscrow": "0x141792e2E64E95e2312519d5F5C8c128F1B99D42"
+}
+
+
+🔍 Verifying contracts on Etherscan...
+
+Waiting 30 seconds for blocks to propagate...
+
+Verifying SupplyChain...
+Successfully submitted source code for contract
+contracts/SupplyChain.sol:SupplyChain at 0xC1Cf914ea1Cd00f0E52023e70Abb75273E085Fe4
+for verification on the block explorer. Waiting for verification result...
+
+Successfully verified contract SupplyChain on the block explorer.
+https://sepolia.etherscan.io/address/0xC1Cf914ea1Cd00f0E52023e70Abb75273E085Fe4#code
+
+✅ SupplyChain verified
+
+Verifying DecentralizedTreasury...
+Successfully submitted source code for contract
+contracts/DecentralizedTreasury.sol:DecentralizedTreasury at 0x3D826aAc4CF8e0e5c7150574337EE169D1e97bd3
+for verification on the block explorer. Waiting for verification result...
+
+Successfully verified contract DecentralizedTreasury on the block explorer.
+https://sepolia.etherscan.io/address/0x3D826aAc4CF8e0e5c7150574337EE169D1e97bd3#code
+
+✅ DecentralizedTreasury verified
+
+Verifying ThreePartyEscrow...
+Successfully submitted source code for contract
+contracts/ThreePartyEscrow.sol:ThreePartyEscrow at 0x141792e2E64E95e2312519d5F5C8c128F1B99D42
+for verification on the block explorer. Waiting for verification result...
+
+Successfully verified contract ThreePartyEscrow on the block explorer.
+https://sepolia.etherscan.io/address/0x141792e2E64E95e2312519d5F5C8c128F1B99D42#code
+
+✅ ThreePartyEscrow verified
+
+🎉 Deployment complete!
+
+Etherscan Links:
+  SupplyChain: https://sepolia.etherscan.io/address/0xC1Cf914ea1Cd00f0E52023e70Abb75273E085Fe4
+  DecentralizedTreasury: https://sepolia.etherscan.io/address/0x3D826aAc4CF8e0e5c7150574337EE169D1e97bd3
+  ThreePartyEscrow: https://sepolia.etherscan.io/address/0x141792e2E64E95e2312519d5F5C8c128F1B99D42

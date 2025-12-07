@@ -1,0 +1,20 @@
+{
+    "name": "Platform Creator NFT Sample",
+    "description": "This is a non-production test asset for the Creator Influence Platform. It represents a verified brand identity linked to a dynamic on-chain reputation score.",
+    "image": "ipfs://bafybeigtu65nkxs4qcwpyjepljdvadxbcm62hya43d744cwbhvl2cfdl2m",
+    
+    "attributes": [
+        {
+            "trait_type": "Creator Type",
+            "value": "Test Asset"
+        },
+        {
+            "trait_type": "Initial Status",
+            "value": "Registered and Verified"
+        },
+        {
+            "trait_type": "Influence System Version",
+            "value": "v1.0-Sepolia"
+        }
+    ]
+}

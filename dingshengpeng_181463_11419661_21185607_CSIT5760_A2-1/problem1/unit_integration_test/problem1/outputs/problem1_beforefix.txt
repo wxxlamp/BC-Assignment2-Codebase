@@ -1,0 +1,99 @@
+running tests/test.js ...
+RUNS tests/test.js....
+ SupplyChain - Comprehensive Test Suite
+ UNIT TESTS - Deployment and Initial State
+   ✓ should set correct owner on deployment (26 ms)
+   ✓ should initialize rewards with value 1 (80 ms)
+   ✓ should set initial reward pool balance (23 ms)
+ UNIT TESTS - Owner Functions
+   ✘ should allow owner to change rewards (2 ms)
+     Message: underflow [ See: https://links.ethers.org/v5-errors-NUMERIC_FAULT-underflow ] (fault="underflow", operation="BigNumber.from", value=0.1, code=NUMERIC_FAULT, version=bignumber/5.8.0)
+   ✘ should prevent non-owner from changing rewards (34 ms)
+     - Expected: Transaction reverted with Only owner has the authority.
+     + Received: Error: underflow [ See: https://links.ethers.org/v5-errors-NUMERIC_FAULT-underflow ] (fault="underflow", operation="BigNumber.from", value=0.2, code=NUMERIC_FAULT, version=bignumber/5.8.0)
+     Message: Expected transaction to be reverted with Only owner has the authority, but other exception was thrown: Error: underflow [ See: https://links.ethers.org/v5-errors-NUMERIC_FAULT-underflow ] (fault="underflow", operation="BigNumber.from", value=0.2, code=NUMERIC_FAULT, version=bignumber/5.8.0)
+   ✓ should allow owner to change owner (82 ms)
+null
+   ✓ should prevent zero address for new owner (23 ms)
+   ✓ should allow owner to fund reward pool (79 ms)
+null
+   ✓ should prevent funding with mismatched amount (15 ms)
+   ✓ should allow owner to withdraw from reward pool (55 ms)
+null
+   ✓ should prevent withdrawal exceeding pool balance (25 ms)
+ UNIT TESTS - Chain Registration & Validation
+   ✓ should register a new chain successfully (72 ms)
+null
+   ✓ should prevent empty product name (879 ms)
+null
+   ✓ should prevent empty product description (13 ms)
+null
+   ✓ should prevent zero quantity (16 ms)
+null
+   ✓ should prevent zero price (41 ms)
+   ✓ should assign manufacture reward on registration (68 ms)
+ UNIT TESTS - Chain Approval
+   ✓ should allow owner to approve chain (82 ms)
+null
+   ✓ should prevent non-owner from approving chain (13 ms)
+null
+   ✓ should prevent approving non-existent chain (11 ms)
+null
+   ✓ should prevent double approval (99 ms)
+ UNIT TESTS - Product Packaging
+   ✓ should allow manufacturer to package product (103 ms)
+null
+   ✓ should prevent packaging by non-manufacturer (65 ms)
+null
+   ✓ should prevent packaging unapproved chain (87 ms)
+   ✓ should assign package reward (108 ms)
+ UNIT TESTS - Distributor Functions
+   ✓ should allow anyone to register as distributor (139 ms)
+null
+   ✓ should prevent duplicate distributor registration (62 ms)
+   ✓ should allow distributor to deliver product (173 ms)
+   ✓ should assign delivery reward (181 ms)
+ UNIT TESTS - Retailer Functions
+   ✓ should allow anyone to register as retailer (85 ms)
+null
+   ✓ should prevent duplicate retailer registration (41 ms)
+   ✓ should allow retailer to retail product (170 ms)
+   ✓ should assign retail reward (88 ms)
+ UNIT TESTS - Reward System
+null
+   ✘ should allow participants to claim rewards (112 ms)
+     Message: cannot estimate gas; transaction may fail or may require manual gas limit [ See: https://links.ethers.org/v5-errors-UNPREDICTABLE_GAS_LIMIT ] (error={}, method="estimateGas", transaction={"from":"0x5B38Da6a701c568545dCfcB03FcB875f56beddC4","to":"0xabd39EFEbB421bAf3609B6b8fb588466D40e48dd","data":"0xeb87840d0000000000000000000000000000000000000000000000000000000000000001","accessList":null}, code=UNPREDICTABLE_GAS_LIMIT, version=providers/5.8.0)
+   ✓ should reset reward to zero after claiming (2176 ms)
+null
+   ✓ should prevent claiming zero rewards (46 ms)
+ UNIT TESTS - View Functions
+   ✓ should return correct chain history (22 ms)
+   ✓ should return address balance (45 ms)
+   ✓ should prevent accessing non-existent chain (52 ms)
+ INTEGRATION TESTS - Complete Workflows
+   ✓ should handle complete supply chain workflow with multiple participants (402 ms)
+   ✘ should handle multiple parallel supply chains (633 ms)
+     Message: supplyChain.globalChainId is not a function
+   ✘ should correctly calculate rewards for all participants (410 ms)
+     - Expected: 250
+     + Received: 150
+     Message: Expected "250" to be equal 150
+   ✓ should handle reward claiming for multiple participants (481 ms)
+ INTEGRATION TESTS - Edge Cases & Error Conditions
+null
+null
+null
+   ✓ should handle invalid operations gracefully (301 ms)
+   ✓ should maintain data isolation between chains (489 ms)
+null
+   ✓ should handle insufficient reward pool balance (458 ms)
+ INTEGRATION TESTS - Event Emissions
+   ✓ should emit Manufactured event on registration (235 ms)
+   ✓ should emit Approved event on chain approval (87 ms)
+   ✓ should emit Packaged event on packaging (222 ms)
+   ✓ should emit Delivered event on delivery (282 ms)
+   ✓ should emit Dispatched event on retail (419 ms)
+   ✓ should emit Rewarded event on reward claim (279 ms)
+Passed: 46
+Failed: 6
+Time Taken: 129062 ms

@@ -1,0 +1,58 @@
+================================================================================
+SLITHER ANALYSIS RESULTS SUMMARY
+================================================================================
+
+OVERVIEW:
+  Analysis Status: SUCCESS
+  Total Detectors: 7
+  Total Contracts: 0
+  Total Issues: 7
+
+ISSUES BY SEVERITY:
+  Low: 1
+  Informational: 5
+  Optimization: 1
+
+COMPILER INFORMATION:
+  Version: Unknown
+  Optimized: No
+
+LOW SEVERITY ISSUES (1):
+  1. reentrancy-events
+     Description: Reentrancy in EscrowSystem._finalizeRelease(uint256) (escrow_system.sol#129-144):
+	External calls:
+	- (success,None) = address(e.seller).call{value: amountToSend}() (escrow_system.sol#139)
+	Event emitted after the call(s):
+	- FundsRelease(msg.sender,escrowId) (escrow_system.sol#143)
+	————————fix: put event before call
+
+     Confidence: Medium
+
+INFORMATIONAL SEVERITY ISSUES (5):
+  1. low-level-calls
+     Description: Low level call in EscrowSystem._finalizeRelease(uint256) (escrow_system.sol#129-144):
+	- (success,None) = address(e.seller).call{value: amountToSend}() (escrow_system.sol#139)
+
+     Confidence: High
+  2. naming-convention
+     Description: Variable EscrowSystem.escrows_count (escrow_system.sol#30) is not in mixedCase
+
+     Confidence: High
+  3. naming-convention
+     Description: Enum EscrowSystem.escrowStatus (escrow_system.sol#22-28) is not in CapWords
+
+     Confidence: High
+  4. naming-convention
+     Description: Struct EscrowSystem.escrow (escrow_system.sol#13-21) is not in CapWords
+
+     Confidence: High
+  5. naming-convention
+     Description: Variable EscrowSystem.escrow_status (escrow_system.sol#35) is not in mixedCase
+
+     Confidence: High
+
+OPTIMIZATION SEVERITY ISSUES (1):
+  1. immutable-states
+     Description: EscrowSystem.owner (escrow_system.sol#29) should be immutable 
+
+     Confidence: High

@@ -1,0 +1,151 @@
+'solc --version' running
+'solc .\Q1_SupplyChainTracker (1).sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,D:\CourseMaterials\MSc\Blockchain\Codes\1' running
+'solc --version' running
+'solc .\Q2_EnergtCreditTradingPlatform (1).sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,D:\CourseMaterials\MSc\Blockchain\Codes\1' running
+'solc --version' running
+'solc .\Q3_Treasury (1).sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,D:\CourseMaterials\MSc\Blockchain\Codes\1' running
+'solc --version' running
+'solc .\Q4_Multi-SignatureEscrowSystem (1).sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,D:\CourseMaterials\MSc\Blockchain\Codes\1' running
+'solc --version' running
+'solc .\TestToken.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,D:\CourseMaterials\MSc\Blockchain\Codes\1' running
+'solc --version' running
+'solc .\TreasuryTestToken.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,D:\CourseMaterials\MSc\Blockchain\Codes\1' running
+
+
+Q1_SupplyChainTrackerSlitherOutput
+INFO:Detectors:
+SupplyChainTracker.updateStatus(string) (Q1_SupplyChainTracker (1).sol#64-77) ignores return value by token.transfer(msg.sender,REWARD_AMOUNT) (Q1_SupplyChainTracker (1).sol#72)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unchecked-transfer
+INFO:Detectors:
+Reentrancy in SupplyChainTracker.updateStatus(string) (Q1_SupplyChainTracker (1).sol#64-77):
+        External calls:
+        - token.transfer(msg.sender,REWARD_AMOUNT) (Q1_SupplyChainTracker (1).sol#72)
+        Event emitted after the call(s):
+        - RewardGranted(msg.sender,REWARD_AMOUNT) (Q1_SupplyChainTracker (1).sol#76)
+        - StatusUpdated(newStatus,msg.sender) (Q1_SupplyChainTracker (1).sol#75)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (Q1_SupplyChainTracker (1).sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+
+
+Q2_EnergyCreditTradingPlatformSlitherOutput
+INFO:Detectors:
+Reentrancy in EnergyCreditMarketFinalPlus.withdrawEarnings() (Q2_EnergtCreditTradingPlatform (1).sol#102-108):
+        External calls:
+        - (success,None) = admin.call{value: amount}() (Q2_EnergtCreditTradingPlatform (1).sol#105)
+        Event emitted after the call(s):
+        - EarningsWithdrawn(amount) (Q2_EnergtCreditTradingPlatform (1).sol#107)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (Q2_EnergtCreditTradingPlatform (1).sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Low level call in EnergyCreditMarketFinalPlus.withdrawEarnings() (Q2_EnergtCreditTradingPlatform (1).sol#102-108):
+        - (success,None) = admin.call{value: amount}() (Q2_EnergtCreditTradingPlatform (1).sol#105)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+
+Q3_TreasurySlitherOutput
+INFO:Detectors:
+DAOTreasury.vote(uint256,bool) (Q3_Treasury (1).sol#107-130) uses timestamp for comparisons
+        Dangerous comparisons:
+        - require(bool,string)(block.timestamp <= p.createdAt + PROPOSAL_DURATION,Voting period expired) (Q3_Treasury (1).sol#116)
+DAOTreasury.executePayment(uint256) (Q3_Treasury (1).sol#133-158) uses timestamp for comparisons
+        Dangerous comparisons:
+        - require(bool,string)(block.timestamp <= p.createdAt + PROPOSAL_DURATION,Proposal expired) (Q3_Treasury (1).sol#140)
+        - require(bool,string)(p.yesVotes * 2 > tokenSupply,Insufficient yes votes to pass) (Q3_Treasury (1).sol#148)
+        - require(bool,string)(address(this).balance >= p.amount,Treasury insufficient) (Q3_Treasury (1).sol#149)
+DAOTreasury.getStatus(uint256) (Q3_Treasury (1).sol#217-228) uses timestamp for comparisons
+        Dangerous comparisons:
+        - block.timestamp > p.createdAt + PROPOSAL_DURATION (Q3_Treasury (1).sol#221)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (Q3_Treasury (1).sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Low level call in DAOTreasury.executePayment(uint256) (Q3_Treasury (1).sol#133-158):
+        - (sent,None) = p.to.call{value: p.amount}() (Q3_Treasury (1).sol#156)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+
+Q4_Multi-SignatureEscrowSystemSlitherOutput
+INFO:Detectors:
+Reentrancy in ThreePartyEscrow._releaseToSeller() (Q4_Multi-SignatureEscrowSystem (1).sol#96-107):
+        External calls:
+        - (success,None) = seller.call{value: amountToSend}() (Q4_Multi-SignatureEscrowSystem (1).sol#103)
+        Event emitted after the call(s):
+        - FundsReleased(seller,amountToSend) (Q4_Multi-SignatureEscrowSystem (1).sol#106)
+Reentrancy in ThreePartyEscrow.emergencyCancel() (Q4_Multi-SignatureEscrowSystem (1).sol#156-168):
+        External calls:
+        - (success,None) = buyer.call{value: refundAmount}() (Q4_Multi-SignatureEscrowSystem (1).sol#164)
+        Event emitted after the call(s):
+        - EscrowCancelled() (Q4_Multi-SignatureEscrowSystem (1).sol#167)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (Q4_Multi-SignatureEscrowSystem (1).sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Low level call in ThreePartyEscrow._releaseToSeller() (Q4_Multi-SignatureEscrowSystem (1).sol#96-107):
+        - (success,None) = seller.call{value: amountToSend}() (Q4_Multi-SignatureEscrowSystem (1).sol#103)
+Low level call in ThreePartyEscrow.emergencyCancel() (Q4_Multi-SignatureEscrowSystem (1).sol#156-168):
+        - (success,None) = buyer.call{value: refundAmount}() (Q4_Multi-SignatureEscrowSystem (1).sol#164)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+
+
+
+
+
+Q1_SupplyChain_TestokenSlitherOutput
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (TestToken.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+TestToken.decimals (TestToken.sol#7) should be constant
+TestToken.name (TestToken.sol#5) should be constant
+TestToken.symbol (TestToken.sol#6) should be constant
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant
+INFO:Detectors:
+TestToken.totalSupply (TestToken.sol#8) should be immutable
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+
+
+Q3_Treasury_TestTokenSlitherOutput
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (TreasuryTestToken.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+TreasuryTestToken.owner (TreasuryTestToken.sol#10) should be immutable
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable

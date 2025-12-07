@@ -1,0 +1,4 @@
+Slither analysis results:
+===================
+No vulnerabilities found.
+0 errors, 0 warnings

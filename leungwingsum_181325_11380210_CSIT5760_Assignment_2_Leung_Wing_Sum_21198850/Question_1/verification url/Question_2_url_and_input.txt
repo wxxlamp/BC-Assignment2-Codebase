@@ -1,0 +1,3 @@
+initialPrice: 1
+Transaction: https://sepolia.etherscan.io/tx/0x364ff67e93e98e1421fc6b3c38f88e2b1dfae5a3a46203ea787b96b81c8384ff
+Constract: https://sepolia.etherscan.io/address/0x4f0931c4e6cffcaa5803b63731becc19d00b228a#code

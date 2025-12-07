@@ -1,0 +1,143 @@
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (BadERC20.sol#2)
+        - ^0.8.20 (IERC20.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Redundant expression "to (BadERC20.sol#27)" inBadERC20 (BadERC20.sol#8-42)
+Redundant expression "amount (BadERC20.sol#27)" inBadERC20 (BadERC20.sol#8-42)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#redundant-statements
+INFO:Detectors:
+BadERC20._totalSupply (BadERC20.sol#10) should be immutable
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (IERC20.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (IERC20.sol#2)
+        - ^0.8.20 (MockERC20.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+MockERC20.decimals (MockERC20.sol#9) should be constant
+MockERC20.name (MockERC20.sol#7) should be constant
+MockERC20.symbol (MockERC20.sol#8) should be constant
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant
+INFO:Detectors:
+Reentrancy in SupplyChainTracker.updateStatus(string) (Q1_SupplyChainTracker.sol#38-55):
+        External calls:
+        - ok = token.transfer(msg.sender,1) (Q1_SupplyChainTracker.sol#51)
+        Event emitted after the call(s):
+        - StatusUpdated(msg.sender,newStatus,history.length - 1) (Q1_SupplyChainTracker.sol#54)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (IERC20.sol#2)
+        - ^0.8.20 (Q1_SupplyChainTracker.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+SupplyChainTracker.distributor (Q1_SupplyChainTracker.sol#9) should be immutable
+SupplyChainTracker.manufacturer (Q1_SupplyChainTracker.sol#8) should be immutable
+SupplyChainTracker.retailer (Q1_SupplyChainTracker.sol#10) should be immutable
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Detectors:
+Reentrancy in EnergyCreditTrade.buyCredits(uint256) (Q2_EnergyCreditTrade.sol#51-68):
+        External calls:
+        - (ok,None) = msg.sender.call{value: refund}() (Q2_EnergyCreditTrade.sol#59)
+        State variables written after the call(s):
+        - balanceOf[msg.sender] += amount (Q2_EnergyCreditTrade.sol#63)
+        - totalSupply -= amount (Q2_EnergyCreditTrade.sol#65)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+INFO:Detectors:
+Reentrancy in EnergyCreditTrade.buyCredits(uint256) (Q2_EnergyCreditTrade.sol#51-68):
+        External calls:
+        - (ok,None) = msg.sender.call{value: refund}() (Q2_EnergyCreditTrade.sol#59)
+        Event emitted after the call(s):
+        - Purchase(msg.sender,amount,msg.value) (Q2_EnergyCreditTrade.sol#66)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (Q2_EnergyCreditTrade.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Low level call in EnergyCreditTrade.buyCredits(uint256) (Q2_EnergyCreditTrade.sol#51-68):
+        - (ok,None) = msg.sender.call{value: refund}() (Q2_EnergyCreditTrade.sol#59)
+Low level call in EnergyCreditTrade.withdraw(address,uint256) (Q2_EnergyCreditTrade.sol#90-97):
+        - (ok,None) = to.call{value: amountWei}() (Q2_EnergyCreditTrade.sol#95)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+EnergyCreditTrade.admin (Q2_EnergyCreditTrade.sol#5) should be immutable
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Detectors:
+TreasuryManagement.vote(uint256,bool) (Q3_TreasuryManagement.sol#57-75) contains a tautology or contradiction:
+        - require(bool,string)(proposalId >= 0 && proposalId < _proposals.length,Invalid proposal ID) (Q3_TreasuryManagement.sol#58)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#tautology-or-contradiction
+INFO:Detectors:
+Reentrancy in TreasuryManagement.executeTransfer(uint256) (Q3_TreasuryManagement.sol#77-91):
+        External calls:
+        - (ok,None) = p.to.call{value: p.amount}() (Q3_TreasuryManagement.sol#88)
+        Event emitted after the call(s):
+        - Executed(proposalId,p.to,p.amount) (Q3_TreasuryManagement.sol#90)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (IERC20.sol#2)
+        - ^0.8.20 (Q3_TreasuryManagement.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Low level call in TreasuryManagement.executeTransfer(uint256) (Q3_TreasuryManagement.sol#77-91):
+        - (ok,None) = p.to.call{value: p.amount}() (Q3_TreasuryManagement.sol#88)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+TreasuryManagement.totalVotingPower (Q3_TreasuryManagement.sol#20) should be immutable
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Detectors:
+Reentrancy in MultiSignatureEscrow.finalizeRelease() (Q4_MultiSignatureEscrow.sol#49-62):
+        External calls:
+        - (ok,None) = address(seller).call{value: amount}() (Q4_MultiSignatureEscrow.sol#59)
+        Event emitted after the call(s):
+        - Released(seller,amount) (Q4_MultiSignatureEscrow.sol#61)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (Q4_MultiSignatureEscrow.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Low level call in MultiSignatureEscrow.finalizeRelease() (Q4_MultiSignatureEscrow.sol#49-62):
+        - (ok,None) = address(seller).call{value: amount}() (Q4_MultiSignatureEscrow.sol#59)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+MultiSignatureEscrow.buyer (Q4_MultiSignatureEscrow.sol#5) should be immutable
+MultiSignatureEscrow.mediator (Q4_MultiSignatureEscrow.sol#7) should be immutable
+MultiSignatureEscrow.seller (Q4_MultiSignatureEscrow.sol#6) should be immutable
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:. analyzed (11 contracts with 100 detectors), 31 result(s) found

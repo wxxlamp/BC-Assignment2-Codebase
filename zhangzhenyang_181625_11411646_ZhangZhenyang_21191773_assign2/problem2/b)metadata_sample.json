@@ -1,0 +1,14 @@
+{
+  "name": "CryptoArtist #1",
+  "uri": "ipfs://QmXyZ...",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Art"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Bronze"
+    }
+  ]
+}

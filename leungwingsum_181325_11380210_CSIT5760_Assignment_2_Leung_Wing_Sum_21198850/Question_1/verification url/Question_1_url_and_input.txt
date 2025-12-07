@@ -1,0 +1,6 @@
+manufacturer: 0x87552f0727b925c35a95eab79509d656346acb57
+distributor: 0xa2b05f4b1cdab7e9ba4f2d58b9c2f9f1b1f19102
+retailer: 0x62695659e91bdd45fc5b75e231143e4954c2f481
+
+Transaction: https://sepolia.etherscan.io/tx/0xe2b7fd5d6f4d9f932c2c66f0316be10bdaae205896847f4a13f518c24a6c8d63
+Contract: https://sepolia.etherscan.io/address/0x3e20a7cd4239f562537f2a158ce5e2117869af67#code

@@ -1,0 +1,11 @@
+{
+    "name": "Exclusive Fan Airdrop",
+    "description": "Special commemorative NFT for loyal fans",
+    "image": "ipfs://QmY7a7...9U0/airdrop-special.png", 
+    "attributes": [
+      {
+        "trait_type": "Airdrop Series",
+        "value": "Creator Appreciation"
+      }
+    ]
+}

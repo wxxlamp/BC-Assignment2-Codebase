@@ -1,0 +1,45 @@
+{
+  "name": "CryptoCreator Profile NFT",
+  "description": "This NFT represents a digital creator's identity and influence in the blockchain ecosystem. It dynamically reflects the creator's reputation score and tier level.",
+  "image": "https://ipfs.io/ipfs/QmX6J6dS5hqZ9VvM9TdJ8rW6KjYxHqQnLmNpP2bRfE4aBcD3F/creator-avatar.png",
+  "external_url": "https://influencer-platform.com/creator/cryptocreator",
+  "attributes": [
+    {
+      "trait_type": "Creator Name",
+      "value": "CryptoArtist"
+    },
+    {
+      "trait_type": "Category",
+      "value": "Digital Art"
+    },
+    {
+      "trait_type": "Influence Tier",
+      "value": "Silver",
+      "display_type": "string"
+    },
+    {
+      "trait_type": "Influence Score",
+      "value": 650,
+      "display_type": "number"
+    },
+    {
+      "trait_type": "Join Date",
+      "value": "2024-11-30",
+      "display_type": "date"
+    },
+    {
+      "trait_type": "Social Platform",
+      "value": "Twitter"
+    },
+    {
+      "trait_type": "Content Type",
+      "value": "NFT Art"
+    },
+    {
+      "trait_type": "Verification Status",
+      "value": "Verified Creator"
+    }
+  ],
+  "background_color": "1E1E1E",
+  "animation_url": null
+}

@@ -1,0 +1,11 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "timestamp": "2025-12-01T09:26:49.160Z",
+  "deployer": "0x293B38d10A34eE4CDf1933DEe4F648525aBCa45E",
+  "contracts": {
+    "energyCredit": {
+      "EnergyCredit": "0x61511937DBe302f59ee0ed03924154ed5f3B6249"
+    }
+  }
+}

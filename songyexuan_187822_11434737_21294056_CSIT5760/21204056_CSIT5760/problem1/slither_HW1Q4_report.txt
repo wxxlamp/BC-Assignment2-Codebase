@@ -1,0 +1,79 @@
+**THIS CHECKLIST IS NOT COMPLETE**. Use `--show-ignored-findings` to show all the results.
+Summary
+ - [incorrect-equality](#incorrect-equality) (1 results) (Medium)
+ - [timestamp](#timestamp) (4 results) (Low)
+ - [solc-version](#solc-version) (1 results) (Informational)
+ - [low-level-calls](#low-level-calls) (1 results) (Informational)
+## incorrect-equality
+Impact: Medium
+Confidence: High
+ - [ ] ID-0
+[MultiSigEscrow.getTimeUntilTimeout()](HW1Q4.sol#L340-L344) uses a dangerous strict equality:
+	- [depositTimestamp == 0](HW1Q4.sol#L341)
+
+HW1Q4.sol#L340-L344
+
+
+## timestamp
+Impact: Low
+Confidence: Medium
+ - [ ] ID-1
+[MultiSigEscrow.emergencyRefund()](HW1Q4.sol#L171-L194) uses timestamp for comparisons
+	Dangerous comparisons:
+	- [timeoutWithRefundApproval = (block.timestamp >= (depositTimestamp + REFUND_TIMEOUT)) && (refundApprovalCount >= 1)](HW1Q4.sol#L179-L181)
+	- [require(bool,string)(allPartiesAgreeRefund || timeoutWithRefundApproval,MultiSigEscrow: Cannot refund without consensus or timeout+refund approval)](HW1Q4.sol#L183-L186)
+
+HW1Q4.sol#L171-L194
+
+
+ - [ ] ID-2
+[MultiSigEscrow.checkRefundEligibility()](HW1Q4.sol#L278-L304) uses timestamp for comparisons
+	Dangerous comparisons:
+	- [block.timestamp >= (depositTimestamp + REFUND_TIMEOUT)](HW1Q4.sol#L295)
+
+HW1Q4.sol#L278-L304
+
+
+ - [ ] ID-3
+[MultiSigEscrow.getTimeUntilTimeout()](HW1Q4.sol#L340-L344) uses timestamp for comparisons
+	Dangerous comparisons:
+	- [depositTimestamp == 0](HW1Q4.sol#L341)
+	- [block.timestamp < timeoutTime](HW1Q4.sol#L343)
+
+HW1Q4.sol#L340-L344
+
+
+ - [ ] ID-4
+[MultiSigEscrow.getContractInfo()](HW1Q4.sol#L309-L334) uses timestamp for comparisons
+	Dangerous comparisons:
+	- [block.timestamp < timeoutTime](HW1Q4.sol#L321)
+
+HW1Q4.sol#L309-L334
+
+
+## solc-version
+Impact: Informational
+Confidence: High
+ - [ ] ID-5
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- [^0.8.20](@openzeppelin/contracts/security/ReentrancyGuard.sol#L2)
+	- [^0.8.20](@openzeppelin/contracts/utils/Address.sol#L2)
+	- [^0.8.20](HW1Q4.sol#L2)
+
+@openzeppelin/contracts/security/ReentrancyGuard.sol#L2
+
+
+## low-level-calls
+Impact: Informational
+Confidence: High
+ - [ ] ID-6
+Low level call in [Address.sendValue(address,uint256)](@openzeppelin/contracts/utils/Address.sol#L8-L12):
+	- [(success,None) = recipient.call{value: amount}()](@openzeppelin/contracts/utils/Address.sol#L10)
+
+@openzeppelin/contracts/utils/Address.sol#L8-L12
+
+

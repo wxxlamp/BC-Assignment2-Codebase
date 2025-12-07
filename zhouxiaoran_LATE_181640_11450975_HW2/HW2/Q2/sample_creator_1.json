@@ -1,0 +1,63 @@
+{
+  "name": "CryptoGamer Pro",
+  "description": "Professional gaming content creator specializing in blockchain games and Web3 gaming experiences. Streaming daily on Twitch and creating tutorials on YouTube.",
+  "image": "ipfs://QmExampleAvatarHash1/avatar.png",
+  "external_url": "https://cryptogamer.pro",
+  "background_color": "1a1a2e",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Gaming"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Gold"
+    },
+    {
+      "display_type": "number",
+      "trait_type": "Influence Score",
+      "value": 7500
+    },
+    {
+      "display_type": "number",
+      "trait_type": "Followers",
+      "value": 125000
+    },
+    {
+      "display_type": "date",
+      "trait_type": "Joined",
+      "value": 1701388800
+    },
+    {
+      "trait_type": "Verified",
+      "value": "Yes"
+    },
+    {
+      "trait_type": "Platform",
+      "value": "Twitch"
+    },
+    {
+      "trait_type": "Badge",
+      "value": "Gold Creator"
+    }
+  ],
+  "properties": {
+    "category": "Gaming",
+    "tier": "Gold",
+    "score": 7500,
+    "creator_address": "0x1234567890123456789012345678901234567890",
+    "social_links": {
+      "twitter": "https://twitter.com/cryptogamerpro",
+      "youtube": "https://youtube.com/@cryptogamerpro",
+      "twitch": "https://twitch.tv/cryptogamerpro",
+      "discord": "https://discord.gg/cryptogamer"
+    },
+    "achievements": [
+      "First 1000 Followers",
+      "Viral Content Creator",
+      "Community Builder",
+      "Gold Tier Achieved"
+    ]
+  }
+}
+

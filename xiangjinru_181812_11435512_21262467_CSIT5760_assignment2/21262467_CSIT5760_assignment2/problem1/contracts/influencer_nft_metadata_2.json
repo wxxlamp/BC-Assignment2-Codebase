@@ -1,0 +1,32 @@
+{
+  "name": "FashionInfluencer_Mia_NFT",
+  "description": "This ERC-721 NFT represents Mia's brand identity as a fashion influencer. It tracks real-time influence from fan interactions, with tier automatically promoted to Gold when score exceeds 500 (managed by ReputationManager on Sepolia).",
+  "image": "ipfs://bafkreif6ye4p7twmiiu5orno6qzfno5zu5dhwt5eytjbnofwd7ncr3crjm/mia_fashion_avatar.png",
+  "external_url": "https://sepolia.etherscan.io/address/0x2B1cBEAF10b430edF170396F18696a4dF5A52197",
+  "attributes": [
+    {
+      "trait_type": "Creator Category",
+      "value": "Fashion"
+    },
+    {
+      "trait_type": "Current Influence Score",
+      "value": 550
+    },
+    {
+      "trait_type": "Influence Tier",
+      "value": "Gold"
+    },
+    {
+      "trait_type": "Registration Date",
+      "value": "2025-11-30"
+    },
+    {
+      "trait_type": "NFT ID",
+      "value": 2
+    },
+    {
+      "trait_type": "Airdrop Eligibility",
+      "value": "Yes"
+    }
+  ]
+}

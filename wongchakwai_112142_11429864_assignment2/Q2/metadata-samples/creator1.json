@@ -1,0 +1,15 @@
+{
+  "name": "Alice Artist",
+  "description": "Profile NFT for creator Alice Artist. Shows avatar and category.",
+  "image": "ipfs://QmExampleAvatarCID1",
+  "attributes": [
+    {
+      "trait_type": "category",
+      "value": "Art"
+    },
+    {
+      "trait_type": "platform",
+      "value": "Twitter"
+    }
+  ]
+}

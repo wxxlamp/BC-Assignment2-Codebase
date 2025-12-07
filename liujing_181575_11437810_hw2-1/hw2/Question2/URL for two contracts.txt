@@ -1,0 +1,5 @@
+InfluencerNFT:
+https://sepolia.etherscan.io/address/0x448A50caBE6E1B42063Ca51485b8F294D3e2951a
+
+ReputationManager:
+https://sepolia.etherscan.io/address/0x6eA6e5B1D9d522bBe623eBc6D72E01e80f4e1822

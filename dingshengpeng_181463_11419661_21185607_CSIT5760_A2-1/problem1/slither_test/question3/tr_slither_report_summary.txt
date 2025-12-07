@@ -1,0 +1,79 @@
+================================================================================
+SLITHER ANALYSIS RESULTS SUMMARY
+================================================================================
+
+OVERVIEW:
+  Analysis Status: SUCCESS
+  Total Detectors: 12
+  Total Contracts: 0
+  Total Issues: 12
+
+ISSUES BY SEVERITY:
+  Low: 2
+  Informational: 10
+
+COMPILER INFORMATION:
+  Version: Unknown
+  Optimized: No
+
+LOW SEVERITY ISSUES (2):
+  1. events-access
+     Description: Treasury.changeOwner(address) (Treasury.sol#162-165) should emit an event for: 
+	- owner = _newOwner (Treasury.sol#164) 
+
+     Confidence: Medium
+  2. reentrancy-events
+     Description: Reentrancy in Treasury._executeTransfer(uint256) (Treasury.sol#274-286):
+	External calls:
+	- (success,None) = address(_proposal.to).call{value: _proposal.amount}() (Treasury.sol#281)
+	Event emitted after the call(s):
+	- TransferExecuted(proposalId) (Treasury.sol#284)
+
+     Confidence: Medium
+
+INFORMATIONAL SEVERITY ISSUES (10):
+  1. boolean-equal
+     Description: Treasury.voteForOthers(uint256,address,bool) (Treasury.sol#187-220) compares to a boolean constant:
+	-require(bool,string)(voted[_proposalId][delegator] != true,the proposal you vote for others is already voted) (Treasury.sol#192)
+
+     Confidence: High
+  2. boolean-equal
+     Description: Treasury.vote(uint256,bool) (Treasury.sol#240-270) compares to a boolean constant:
+	-require(bool,string)(voted[_proposalId][msg.sender] != true,already voted) (Treasury.sol#242)
+
+     Confidence: High
+  3. boolean-equal
+     Description: Treasury.delegateOthers(uint256,address) (Treasury.sol#177-185) compares to a boolean constant:
+	-require(bool,string)(voted[proposalId][msg.sender] != true,cannot delegate already voted proposal) (Treasury.sol#182)
+
+     Confidence: High
+  4. low-level-calls
+     Description: Low level call in Treasury._executeTransfer(uint256) (Treasury.sol#274-286):
+	- (success,None) = address(_proposal.to).call{value: _proposal.amount}() (Treasury.sol#281)
+
+     Confidence: High
+  5. naming-convention
+     Description: Contract Governance_Token (Treasury.sol#21-106) is not in CapWords
+
+     Confidence: High
+  6. naming-convention
+     Description: Parameter Treasury.vote(uint256,bool)._proposalId (Treasury.sol#240) is not in mixedCase
+
+     Confidence: High
+  7. naming-convention
+     Description: Parameter Treasury.voteForOthers(uint256,address,bool)._proposalId (Treasury.sol#187) is not in mixedCase
+
+     Confidence: High
+  8. naming-convention
+     Description: Struct Treasury.proposal (Treasury.sol#118-124) is not in CapWords
+
+     Confidence: High
+  9. naming-convention
+     Description: Parameter Treasury.changeOwner(address)._newOwner (Treasury.sol#162) is not in mixedCase
+
+     Confidence: High
+  10. naming-convention
+     Description: Variable Treasury.proposal_count (Treasury.sol#128) is not in mixedCase
+
+     Confidence: High
+

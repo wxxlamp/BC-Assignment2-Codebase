@@ -1,0 +1,16 @@
+{
+  "name": "Alice - Creator Profile",
+  "description": "Official creator profile NFT for Alice on the Influencer Reputation Platform. Alice focuses on music content and digital performances.",
+  "image": "ipfs://bafybeibxqi7iapcgppxv6lsgan6cs2dqqh5dgc4bj6dd365qrv5r5s2efe/alice.png",
+
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Music"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Bronze"
+    }
+  ]
+}

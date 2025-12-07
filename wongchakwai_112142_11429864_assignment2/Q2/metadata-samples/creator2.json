@@ -1,0 +1,15 @@
+{
+  "name": "Bob Beats",
+  "description": "Profile NFT for music creator Bob Beats.",
+  "image": "ipfs://QmExampleAvatarCID2",
+  "attributes": [
+    {
+      "trait_type": "category",
+      "value": "Music"
+    },
+    {
+      "trait_type": "platform",
+      "value": "YouTube"
+    }
+  ]
+}

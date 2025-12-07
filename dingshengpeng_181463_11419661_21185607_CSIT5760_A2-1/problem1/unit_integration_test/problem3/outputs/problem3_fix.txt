@@ -1,0 +1,24 @@
+ Treasury
+   ✘ "before each" hook for "should deploy with correct initial values" (34 ms)
+     Message: invalid BigNumber value (argument="value", value={"value":{"type":"BigNumber","hex":"0x2386f26fc10000"}}, code=INVALID_ARGUMENT, version=bignumber/5.8.0)
+
+
+    constructor(uint256 _initialFund, uint256 _initialTokenSupply) Governance_Token(_initialTokenSupply) payable {     
+        owner = msg.sender;
+        proposal_count = 0;
+        require(_initialFund == msg.value,"msg.value cannot match initial fund value");
+
+        emit FundsDeposited(msg.sender,msg.value);
+    }    
+
+in Treasury constructor there is a uint256_initialFund parameter to send in. In test file when deploy the contract, forget to pass the parameter.  It is not used in the whole contract except for the constructor(), so just delete it. 
+fix==>
+
+constructor( uint256 _initialTokenSupply) Governance_Token(_initialTokenSupply) payable {
+        
+        owner = msg.sender;
+        proposal_count = 0;
+
+        emit FundsDeposited(msg.sender,msg.value);
+        
+    }    

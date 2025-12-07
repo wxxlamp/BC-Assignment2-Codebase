@@ -1,0 +1,35 @@
+**THIS CHECKLIST IS NOT COMPLETE**. Use `--show-ignored-findings` to show all the results.
+Summary
+ - [solc-version](#solc-version) (1 results) (Informational)
+ - [low-level-calls](#low-level-calls) (2 results) (Informational)
+## solc-version
+Impact: Informational
+Confidence: High
+ - [ ] ID-0
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- [^0.8.20](HW1Q2.sol#L2)
+
+HW1Q2.sol#L2
+
+
+## low-level-calls
+Impact: Informational
+Confidence: High
+ - [ ] ID-1
+Low level call in [EnergyCreditTrading.buyCredits(uint256)](HW1Q2.sol#L165-L185):
+	- [(ok,None) = address(msg.sender).call{value: refund}()](HW1Q2.sol#L180)
+
+HW1Q2.sol#L165-L185
+
+
+ - [ ] ID-2
+Low level call in [EnergyCreditTrading.withdraw(address,uint256)](HW1Q2.sol#L133-L138):
+	- [(ok,None) = to.call{value: amount}()](HW1Q2.sol#L135)
+
+HW1Q2.sol#L133-L138
+
+

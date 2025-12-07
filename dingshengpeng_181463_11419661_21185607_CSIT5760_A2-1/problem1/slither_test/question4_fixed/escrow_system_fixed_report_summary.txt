@@ -1,0 +1,47 @@
+================================================================================
+SLITHER ANALYSIS RESULTS SUMMARY
+================================================================================
+
+OVERVIEW:
+  Analysis Status: SUCCESS
+  Total Detectors: 6
+  Total Contracts: 0
+  Total Issues: 6
+
+ISSUES BY SEVERITY:
+  Informational: 5
+  Optimization: 1
+
+COMPILER INFORMATION:
+  Version: Unknown
+  Optimized: No
+
+INFORMATIONAL SEVERITY ISSUES (5):
+  1. low-level-calls
+     Description: Low level call in EscrowSystem._finalizeRelease(uint256) (escrow_system_fixed.sol#129-145):
+	- (success,None) = address(e.seller).call{value: amountToSend}() (escrow_system_fixed.sol#140)
+
+     Confidence: High
+  2. naming-convention
+     Description: Variable EscrowSystem.escrows_count (escrow_system_fixed.sol#30) is not in mixedCase
+
+     Confidence: High
+  3. naming-convention
+     Description: Enum EscrowSystem.escrowStatus (escrow_system_fixed.sol#22-28) is not in CapWords
+
+     Confidence: High
+  4. naming-convention
+     Description: Struct EscrowSystem.escrow (escrow_system_fixed.sol#13-21) is not in CapWords
+
+     Confidence: High
+  5. naming-convention
+     Description: Variable EscrowSystem.escrow_status (escrow_system_fixed.sol#35) is not in mixedCase
+
+     Confidence: High
+
+OPTIMIZATION SEVERITY ISSUES (1):
+  1. immutable-states
+     Description: EscrowSystem.owner (escrow_system_fixed.sol#29) should be immutable 
+
+     Confidence: High
+

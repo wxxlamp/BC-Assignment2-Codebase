@@ -1,0 +1,44 @@
+{
+  "name": "GamerPro - Influencer Profile",
+  "description": "Official influencer profile NFT for GamerPro, a leading gaming content creator specializing in competitive esports and game reviews.",
+  "image": "ipfs://QmRyWWfbdFUV7tb4bEc29gmzd6tPfGaGxUtotTHoaZWdMu",
+  "external_url": "https://platform.example.com/creator/gamerpro",
+  "attributes": [
+    {
+      "trait_type": "Creator Name",
+      "value": "GamerPro"
+    },
+    {
+      "trait_type": "Category",
+      "value": "Gaming"
+    },
+    {
+      "trait_type": "Influence Tier",
+      "value": "Gold"
+    },
+    {
+      "trait_type": "Influence Score",
+      "value": 6000,
+      "display_type": "number"
+    },
+    {
+      "trait_type": "Registration Date",
+      "value": "2024-12-01",
+      "display_type": "date"
+    },
+    {
+      "trait_type": "Verified",
+      "value": "Yes"
+    }
+  ],
+  "properties": {
+    "category": "Gaming",
+    "tier": "Gold",
+    "score": 6000,
+    "social_links": {
+      "twitter": "https://twitter.com/gamerpro",
+      "youtube": "https://youtube.com/@gamerpro",
+      "twitch": "https://twitch.tv/gamerpro"
+    }
+  }
+}

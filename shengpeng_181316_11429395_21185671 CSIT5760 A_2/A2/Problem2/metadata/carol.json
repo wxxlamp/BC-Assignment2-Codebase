@@ -1,0 +1,16 @@
+{
+  "name": "Carol - Creator Profile",
+  "description": "Education content creator and public speaker on the Influencer Reputation Platform.",
+  "image": "ipfs://bafybeibxqi7iapcgppxv6lsgan6cs2dqqh5dgc4bj6dd365qrv5r5s2efe/carol.png",
+
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Education"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Bronze"
+    }
+  ]
+}

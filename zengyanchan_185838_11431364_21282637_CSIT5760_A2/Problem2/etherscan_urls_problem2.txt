@@ -1,0 +1,11 @@
+=== Problem2: Deployed Contract Addresses (Sepolia) ===
+
+FanToken:           https://sepolia.etherscan.io/address/0x0b7387BF9feF45D10aDFD945F9E5Eac0be05b2C2#code
+InfluencerNFT:      https://sepolia.etherscan.io/address/0x22142C5b7E26aa12D12D72bb2f8ce3880349AAe8#code
+ReputationManager:  https://sepolia.etherscan.io/address/0x3507cf335d8F6007B87a3c6c19b7A33F5399dA4b#code
+
+--------------------------------------------
+Deployer: 0x8BBc657E787793307377b36495Aad282d508027c
+Network: Sepolia
+Generated at: 2025/11/11 12:56:27
+--------------------------------------------

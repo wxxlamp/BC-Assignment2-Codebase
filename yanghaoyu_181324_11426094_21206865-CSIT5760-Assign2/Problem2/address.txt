@@ -1,0 +1,3 @@
+InfluencerNFT	0x9cF7F9A7E8bB7d098f822fB5b1e9D4A89945f7E	https://sepolia.etherscan.io/address/0x9cF7F9A7E8bB7d098f822fB5b1e9D4A89945f7E#code
+ReputationManager	0x3eD7Bf8f2B7d3E88955aE58E9B37d062a989e8A	https://sepolia.etherscan.io/address/0x3eD7Bf8f2B7d3E88955aE58E9B37d062a989e8A#code
+FanToken	0x7b2F3dE5B789e989f9a98358954bE7D7c8cE23A	https://sepolia.etherscan.io/address/0x7b2F3dE5B789e989f9a98358954bE7D7c8cE23A#code

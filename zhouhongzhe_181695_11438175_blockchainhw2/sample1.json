@@ -1,0 +1,10 @@
+{
+  "name": "Gravity",
+  "description": "doujin anime works",
+  "image": "ipfs://bafybeiea7yxufhtrb56sbs4b35i6lbf4j4xlobrqwvlwfuds2vcac32aiy",
+  "attributes": [
+    { "trait_type": "Category", "value": "anime" },
+    { "trait_type": "Tier", "value": "Bronze" },
+    { "trait_type": "Influence Score", "value": 120 }
+  ]
+}

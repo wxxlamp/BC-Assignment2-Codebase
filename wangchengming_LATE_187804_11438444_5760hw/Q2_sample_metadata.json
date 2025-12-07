@@ -1,0 +1,41 @@
+{
+  "name": "TechInfluencer #1",
+  "description": "Verified influencer reputation NFT representing digital creator identity and social influence metrics on the blockchain.",
+  "image": "https://ipfs.io/ipfs/QmXyZABC123def456ghi789jkl012mno345pqr678stu901vwx2",
+  "external_url": "https://influencer-platform.com/creator/1",
+  "background_color": "1E1E1E",
+  "attributes": [
+    {
+      "trait_type": "Creator Category",
+      "value": "Technology"
+    },
+    {
+      "trait_type": "Influence Score",
+      "value": 750,
+      "display_type": "number",
+      "max_value": 10000
+    },
+    {
+      "trait_type": "Reputation Tier",
+      "value": "Silver"
+    },
+    {
+      "trait_type": "Verification Status",
+      "value": "Verified"
+    },
+    {
+      "trait_type": "Total Engagements",
+      "value": 45,
+      "display_type": "number"
+    },
+    {
+      "trait_type": "Platform Member Since",
+      "value": 1672531200,
+      "display_type": "date"
+    },
+    {
+      "trait_type": "Content Type",
+      "value": "Educational"
+    }
+  ]
+}

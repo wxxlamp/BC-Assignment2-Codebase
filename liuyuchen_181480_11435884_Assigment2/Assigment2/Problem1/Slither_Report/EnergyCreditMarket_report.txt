@@ -1,0 +1,20 @@
+'solc --version' running
+'solc EnergyCreditMarket.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/mnt/d/csit5760/Assignment1/ForReport' running
+INFO:Detectors:[93m
+Contract locking ether found:
+	Contract EnergyCreditMarket (EnergyCreditMarket.sol#10-178) has payable functions:
+	 - EnergyCreditMarket.buyCredits(uint256) (EnergyCreditMarket.sol#91-119)
+	But does not have a function to withdraw the ether
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#contracts-that-lock-ether[0m
+INFO:Detectors:[92m
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (EnergyCreditMarket.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity[0m
+INFO:Detectors:[92m
+EnergyCreditMarket.admin (EnergyCreditMarket.sol#12) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable[0m
+INFO:Slither:EnergyCreditMarket.sol analyzed (1 contracts with 100 detectors), 3 result(s) found

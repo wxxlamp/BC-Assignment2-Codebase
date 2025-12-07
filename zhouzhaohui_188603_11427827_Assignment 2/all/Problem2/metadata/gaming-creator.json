@@ -1,0 +1,28 @@
+{
+  "name": "CryptoGamer",
+  "description": "Professional blockchain gaming streamer specializing in Web3 games and NFT gaming ecosystems. Passionate about bringing traditional gamers into the blockchain space.",
+  "image": "ipfs://QmYxT5qxWyXYxmXQjYykjaFyiYUnfwm1NbhJxvGKDPvKGi",
+  "external_url": "https://example.com/cryptogamer",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Gaming"
+    },
+    {
+      "trait_type": "Specialization",
+      "value": "Web3 Games"
+    },
+    {
+      "trait_type": "Platform",
+      "value": "Twitch & YouTube"
+    },
+    {
+      "trait_type": "Experience Level",
+      "value": "Expert"
+    },
+    {
+      "trait_type": "Verified",
+      "value": "Yes"
+    }
+  ]
+}

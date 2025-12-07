@@ -1,0 +1,54 @@
+**THIS CHECKLIST IS NOT COMPLETE**. Use `--show-ignored-findings` to show all the results.
+Summary
+ - [timestamp](#timestamp) (1 results) (Low)
+ - [solc-version](#solc-version) (1 results) (Informational)
+ - [low-level-calls](#low-level-calls) (1 results) (Informational)
+ - [immutable-states](#immutable-states) (1 results) (Optimization)
+## timestamp
+Impact: Low
+Confidence: Medium
+ - [ ] ID-0
+[DecentralizedTreasury.executeTransfer(uint256)](HW1Q3.sol#L226-L259) uses timestamp for comparisons
+	Dangerous comparisons:
+	- [require(bool,string)(! p.executed,already executed)](HW1Q3.sol#L233)
+	- [require(bool,string)(block.timestamp > p.endTime,voting not ended)](HW1Q3.sol#L234)
+	- [require(bool,string)(address(this).balance >= p.amount,treasury insufficient)](HW1Q3.sol#L235)
+	- [require(bool,string)(totalVotes * 100 >= p.totalVotingPowerSnapshot * quorumPercentage,quorum not met)](HW1Q3.sol#L241-L244)
+	- [require(bool,string)(p.yesVotes * 100 > p.totalVotingPowerSnapshot * 50,not >50% total power)](HW1Q3.sol#L247-L250)
+
+HW1Q3.sol#L226-L259
+
+
+## solc-version
+Impact: Informational
+Confidence: High
+ - [ ] ID-1
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- [^0.8.20](HW1Q3.sol#L2)
+
+HW1Q3.sol#L2
+
+
+## low-level-calls
+Impact: Informational
+Confidence: High
+ - [ ] ID-2
+Low level call in [DecentralizedTreasury.executeTransfer(uint256)](HW1Q3.sol#L226-L259):
+	- [(ok,None) = address(p.to).call{value: p.amount}()](HW1Q3.sol#L255)
+
+HW1Q3.sol#L226-L259
+
+
+## immutable-states
+Impact: Optimization
+Confidence: High
+ - [ ] ID-3
+[DecentralizedTreasury.votingToken](HW1Q3.sol#L57) should be immutable 
+
+HW1Q3.sol#L57
+
+

@@ -1,0 +1,94 @@
+running tests/test.js ...
+RUNS tests/test.js....
+ SupplyChain - Comprehensive Test Suite
+ UNIT TESTS - Deployment and Initial State
+   ✓ should set correct owner on deployment (29 ms)
+   ✓ should initialize rewards with value 1 (122 ms)
+   ✓ should set initial reward pool balance (16 ms)
+ UNIT TESTS - Owner Functions
+   ✓ should allow owner to change rewards (150 ms)
+null
+   ✓ should prevent non-owner from changing rewards (28 ms)
+   ✓ should allow owner to change owner (113 ms)
+null
+   ✓ should prevent zero address for new owner (16 ms)
+   ✓ should allow owner to fund reward pool (150 ms)
+null
+   ✓ should prevent funding with mismatched amount (104 ms)
+   ✓ should allow owner to withdraw from reward pool (175 ms)
+null
+   ✓ should prevent withdrawal exceeding pool balance (143 ms)
+ UNIT TESTS - Chain Registration & Validation
+   ✓ should register a new chain successfully (225 ms)
+null
+   ✓ should prevent empty product name (60 ms)
+null
+   ✓ should prevent empty product description (32 ms)
+null
+   ✓ should prevent zero quantity (143 ms)
+null
+   ✓ should prevent zero price (150 ms)
+   ✓ should assign manufacture reward on registration (87 ms)
+ UNIT TESTS - Chain Approval
+   ✓ should allow owner to approve chain (49 ms)
+null
+   ✓ should prevent non-owner from approving chain (26 ms)
+null
+   ✓ should prevent approving non-existent chain (23 ms)
+null
+   ✓ should prevent double approval (56 ms)
+ UNIT TESTS - Product Packaging
+   ✓ should allow manufacturer to package product (52 ms)
+null
+   ✓ should prevent packaging by non-manufacturer (19 ms)
+null
+   ✓ should prevent packaging unapproved chain (68 ms)
+   ✓ should assign package reward (70 ms)
+ UNIT TESTS - Distributor Functions
+   ✓ should allow anyone to register as distributor (67 ms)
+null
+   ✓ should prevent duplicate distributor registration (49 ms)
+   ✓ should allow distributor to deliver product (102 ms)
+   ✓ should assign delivery reward (80 ms)
+ UNIT TESTS - Retailer Functions
+   ✓ should allow anyone to register as retailer (44 ms)
+null
+   ✓ should prevent duplicate retailer registration (45 ms)
+   ✓ should allow retailer to retail product (81 ms)
+   ✓ should assign retail reward (100 ms)
+ UNIT TESTS - Reward System
+   ✓ should allow participants to claim rewards - minimal version (182 ms)
+   ✓ should reset reward to zero after claiming (185 ms)
+null
+   ✓ should prevent claiming zero rewards (17 ms)
+ UNIT TESTS - View Functions
+   ✓ should return correct chain history (35 ms)
+   ✓ should return address balance (21 ms)
+   ✓ should prevent accessing non-existent chain (24 ms)
+ INTEGRATION TESTS - Complete Workflows
+   ✓ should handle complete supply chain workflow with multiple participants (316 ms)
+   ✓ should handle multiple parallel supply chains (528 ms)
+   ✓ should correctly calculate rewards for all participants (374 ms)
+   ✓ should handle reward claiming for multiple participants (324 ms)
+ INTEGRATION TESTS - Edge Cases & Error Conditions
+null
+null
+null
+   ✓ should handle invalid operations gracefully (308 ms)
+   ✓ should maintain data isolation between chains (283 ms)
+Manufacturer rewards:
+2
+Pool balance before withdrawal:
+1000000000000000
+null
+   ✓ should handle insufficient reward pool balance (458 ms)
+ INTEGRATION TESTS - Event Emissions
+   ✓ should emit Manufactured event on registration (69 ms)
+   ✓ should emit Approved event on chain approval (101 ms)
+   ✓ should emit Packaged event on packaging (168 ms)
+   ✓ should emit Delivered event on delivery (275 ms)
+   ✓ should emit Dispatched event on retail (270 ms)
+   ✓ should emit Rewarded event on reward claim (199 ms)
+Passed: 52
+Failed: 0
+Time Taken: 38292 ms

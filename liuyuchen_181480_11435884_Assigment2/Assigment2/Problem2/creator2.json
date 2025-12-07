@@ -1,0 +1,22 @@
+{
+  "name": "Luna Artistry",
+  "description": "Digital artist and illustrator known for vibrant generative artworks and NFT collaborations.",
+  "category": "Art",
+  "avatar": "N/A",
+  "image": "N/A",
+  "tier": "Silver",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Art"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Silver"
+    },
+    {
+      "trait_type": "Initial Score",
+      "value": 120
+    }
+  ]
+}

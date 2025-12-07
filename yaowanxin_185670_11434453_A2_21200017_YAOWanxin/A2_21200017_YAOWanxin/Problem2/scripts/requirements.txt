@@ -1,0 +1,4 @@
+# Python dependencies for event extraction and visualization scripts
+web3>=6.0.0
+pandas>=2.0.0
+matplotlib>=3.7.0

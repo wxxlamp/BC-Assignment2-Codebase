@@ -1,0 +1,22 @@
+{
+  "name": "Alex Vision",
+  "description": "A technology influencer creating educational content about blockchain, AI, and decentralized applications.",
+  "category": "Technology",
+  "avatar": "N/A",
+  "image": "N/A",
+  "tier": "Bronze",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Technology"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Bronze"
+    },
+    {
+      "trait_type": "Initial Score",
+      "value": 0
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Alice Official Profile NFT",
+  "description": "Creator profile identity NFT for decentralized influencer reputation platform.",
+  "image": "ipfs://QmExampleAvatarCID",
+  "external_url": "https://creator-platform.example/app/alice",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Fashion"
+    },
+    {
+      "trait_type": "Influence Score",
+      "value": 1250
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Gold"
+    },
+    {
+      "trait_type": "Joined",
+      "value": "2025-10-20"
+    }
+  ]
+}

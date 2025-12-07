@@ -1,0 +1,28 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x293B38d10A34eE4CDf1933DEe4F648525aBCa45E",
+  "timestamp": "2025-11-30T18:11:02.537Z",
+  "contracts": {
+    "FanToken": "0x578A98F9c5D77A369Da6609E5ef9aCB0EeBEE4E9",
+    "InfluencerNFT": "0x0738f2C602BC1d9a8E9073f3BF1F97122d0b2144",
+    "ReputationManager": "0x89040184f02CBb106Fc4d1507E4E5dE9cb9A059D"
+  },
+  "configuration": {
+    "fanTokenInitialSupply": 1000000,
+    "tierThresholds": {
+      "Bronze": 0,
+      "Silver": 1000,
+      "Gold": 5000,
+      "Platinum": 10000,
+      "Diamond": 50000
+    },
+    "pointsPerInteraction": {
+      "like": 1,
+      "share": 5,
+      "comment": 3,
+      "donationPerWei": 10,
+      "fanTokenSpent": 2
+    }
+  }
+}

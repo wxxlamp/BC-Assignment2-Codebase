@@ -1,0 +1,28 @@
+{
+  "name": "BlockchainBeats",
+  "description": "Electronic music producer and DJ pioneering music NFTs. Creating exclusive tracks and experiences for the Web3 community.",
+  "image": "ipfs://QmRxT5qxWyXYxmXQjYykjaFyiYUnfwm1NbhJxvGKDPvKGi",
+  "external_url": "https://example.com/blockchainbeats",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Music"
+    },
+    {
+      "trait_type": "Genre",
+      "value": "Electronic"
+    },
+    {
+      "trait_type": "Platform",
+      "value": "Sound.xyz & Audius"
+    },
+    {
+      "trait_type": "Releases",
+      "value": "12"
+    },
+    {
+      "trait_type": "Verified",
+      "value": "Yes"
+    }
+  ]
+}

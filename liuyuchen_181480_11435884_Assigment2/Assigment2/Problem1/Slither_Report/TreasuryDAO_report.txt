@@ -1,0 +1,26 @@
+'solc --version' running
+'solc TreasuryDAO.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/mnt/d/csit5760/Assignment1/ForReport' running
+INFO:Detectors:[92m
+TreasuryDAO.constructor(address[],uint256[]) (TreasuryDAO.sol#35-44) has costly operations inside a loop:
+	- totalVotingPower += power[i] (TreasuryDAO.sol#42)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#costly-operations-inside-a-loop[0m
+INFO:Detectors:[92m
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (TreasuryDAO.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity[0m
+INFO:Detectors:[92m
+Reentrancy in TreasuryDAO.executeTransfer(uint256) (TreasuryDAO.sol#78-88):
+	External calls:
+	- address(p.to).transfer(p.amount) (TreasuryDAO.sol#85)
+	Event emitted after the call(s):
+	- Executed(proposalId,p.to,p.amount) (TreasuryDAO.sol#87)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4[0m
+INFO:Detectors:[92m
+TreasuryDAO.admin (TreasuryDAO.sol#19) should be immutable 
+TreasuryDAO.totalVotingPower (TreasuryDAO.sol#20) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable[0m
+INFO:Slither:TreasuryDAO.sol analyzed (1 contracts with 100 detectors), 5 result(s) found

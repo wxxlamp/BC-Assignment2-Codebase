@@ -1,0 +1,16 @@
+{
+  "name": "Bob - Creator Profile",
+  "description": "Gaming content creator on the Influencer Reputation Platform. Bob specializes in streaming and esports content.",
+  "image": "ipfs://bafybeibxqi7iapcgppxv6lsgan6cs2dqqh5dgc4bj6dd365qrv5r5s2efe/bob.png",
+
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Gaming"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Bronze"
+    }
+  ]
+}

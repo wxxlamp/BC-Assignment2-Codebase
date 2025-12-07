@@ -1,0 +1,93 @@
+'solc --version' running
+'solc ./contracts\EnergyCreditMarket.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\zyc\Desktop\5760\AS2\Problem1\contracts' running
+'solc --version' running
+'solc ./contracts\GovTokenMock.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\zyc\Desktop\5760\AS2\Problem1\contracts' running
+'solc --version' running
+'solc ./contracts\MultiSigEscrow.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\zyc\Desktop\5760\AS2\Problem1\contracts' running
+'solc --version' running
+'solc ./contracts\SupplyChainTracker.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\zyc\Desktop\5760\AS2\Problem1\contracts' running
+'solc --version' running
+'solc ./contracts\TreasuryDAO.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,C:\Users\zyc\Desktop\5760\AS2\Problem1\contracts' running
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/EnergyCreditMarket.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+EnergyCreditMarket.admin (contracts/EnergyCreditMarket.sol#9) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/GovTokenMock.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/MultiSigEscrow.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Low level call in MultiSigEscrow.finalizeRelease() (contracts/MultiSigEscrow.sol#67-80):
+	- (ok,None) = address(seller).call{value: amount}() (contracts/MultiSigEscrow.sol#76)
+Low level call in MultiSigEscrow.refundBuyer() (contracts/MultiSigEscrow.sol#84-97):
+	- (ok,None) = address(buyer).call{value: amount}() (contracts/MultiSigEscrow.sol#93)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+MultiSigEscrow.buyer (contracts/MultiSigEscrow.sol#7) should be immutable 
+MultiSigEscrow.mediator (contracts/MultiSigEscrow.sol#9) should be immutable 
+MultiSigEscrow.seller (contracts/MultiSigEscrow.sol#8) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/SupplyChainTracker.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Parameter SupplyChainTracker.setDistributor(address)._distributor (contracts/SupplyChainTracker.sol#69) is not in mixedCase
+Parameter SupplyChainTracker.setRetailer(address)._retailer (contracts/SupplyChainTracker.sol#77) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+INFO:Detectors:
+SupplyChainTracker.manufacturer (contracts/SupplyChainTracker.sol#8) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Detectors:
+TreasuryDAO.vote(uint256,bool) (contracts/TreasuryDAO.sol#66-83) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(proposalId < proposals.length,invalid id) (contracts/TreasuryDAO.sol#67)
+	- require(bool,string)(! p.executed,already executed) (contracts/TreasuryDAO.sol#69)
+TreasuryDAO.executeTransfer(uint256) (contracts/TreasuryDAO.sol#86-97) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(! p.executed,Already executed) (contracts/TreasuryDAO.sol#88)
+	- require(bool,string)(p.yesVotes * 100 > totalVotingPower * 50,Insufficient support) (contracts/TreasuryDAO.sol#92)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (contracts/TreasuryDAO.sol#2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Reentrancy in TreasuryDAO.executeTransfer(uint256) (contracts/TreasuryDAO.sol#86-97):
+	External calls:
+	- address(p.to).transfer(p.amount) (contracts/TreasuryDAO.sol#95)
+	Event emitted after the call(s):
+	- ProposalExecuted(proposalId,p.to,p.amount) (contracts/TreasuryDAO.sol#96)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+TreasuryDAO.admin (contracts/TreasuryDAO.sol#15) should be immutable 
+TreasuryDAO.governanceToken (contracts/TreasuryDAO.sol#14) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+INFO:Slither:./contracts analyzed (6 contracts with 100 detectors), 19 result(s) found

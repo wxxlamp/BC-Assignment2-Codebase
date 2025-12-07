@@ -1,0 +1,171 @@
+(base) a1@MacBook-Pro-121 dao-project % slither .
+'npx hardhat clean' running (wd: /Users/a1/Downloads/blockchain/problem1/dao-project)
+'npx' returned non-zero exit code 1
+WARNING: You are currently using Node.js v18.20.8, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+stderr: An unexpected error occurred:
+stderr: ReferenceError: File is not defined
+stderr:     at Object.<anonymous> (/Users/a1/Downloads/blockchain/problem1/dao-project/node_modules/undici/lib/web/webidl/index.js:531:48)
+stderr:     at Module._compile (node:internal/modules/cjs/loader:1364:14)
+stderr:     at Object.Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+stderr:     at Module.load (node:internal/modules/cjs/loader:1203:32)
+stderr:     at Function.Module._load (node:internal/modules/cjs/loader:1019:12)
+stderr:     at Module.require (node:internal/modules/cjs/loader:1231:19)
+stderr:     at require (node:internal/modules/helpers:177:18)
+stderr:     at Object.<anonymous> (/Users/a1/Downloads/blockchain/problem1/dao-project/node_modules/undici/lib/web/fetch/util.js:12:20)
+stderr:     at Module._compile (node:internal/modules/cjs/loader:1364:14)
+stderr:     at Object.Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+'npx hardhat clean --global' running (wd: /Users/a1/Downloads/blockchain/problem1/dao-project)
+'npx' returned non-zero exit code 1
+WARNING: You are currently using Node.js v18.20.8, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+stderr: An unexpected error occurred:
+stderr: ReferenceError: File is not defined
+stderr:     at Object.<anonymous> (/Users/a1/Downloads/blockchain/problem1/dao-project/node_modules/undici/lib/web/webidl/index.js:531:48)
+stderr:     at Module._compile (node:internal/modules/cjs/loader:1364:14)
+stderr:     at Object.Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+stderr:     at Module.load (node:internal/modules/cjs/loader:1203:32)
+stderr:     at Function.Module._load (node:internal/modules/cjs/loader:1019:12)
+stderr:     at Module.require (node:internal/modules/cjs/loader:1231:19)
+stderr:     at require (node:internal/modules/helpers:177:18)
+stderr:     at Object.<anonymous> (/Users/a1/Downloads/blockchain/problem1/dao-project/node_modules/undici/lib/web/fetch/util.js:12:20)
+stderr:     at Module._compile (node:internal/modules/cjs/loader:1364:14)
+stderr:     at Object.Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+Problem executing hardhat: WARNING: You are currently using Node.js v18.20.8, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+An unexpected error occurred:
+ReferenceError: File is not defined
+    at Object.<anonymous> (/Users/a1/Downloads/blockchain/problem1/dao-project/node_modules/undici/lib/web/webidl/index.js:531:48)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Function.Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/Users/a1/Downloads/blockchain/problem1/dao-project/node_modules/undici/lib/web/fetch/util.js:12:20)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+
+'npx hardhat compile --force' running (wd: /Users/a1/Downloads/blockchain/problem1/dao-project)
+'npx' returned non-zero exit code 1
+WARNING: You are currently using Node.js v18.20.8, which is not supported by Hardhat. This can lead to unexpected behavior. See https://v2.hardhat.org/nodejs-versions
+stderr: An unexpected error occurred:
+stderr: ReferenceError: File is not defined
+stderr:     at Object.<anonymous> (/Users/a1/Downloads/blockchain/problem1/dao-project/node_modules/undici/lib/web/webidl/index.js:531:48)
+stderr:     at Module._compile (node:internal/modules/cjs/loader:1364:14)
+stderr:     at Object.Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+stderr:     at Module.load (node:internal/modules/cjs/loader:1203:32)
+stderr:     at Function.Module._load (node:internal/modules/cjs/loader:1019:12)
+stderr:     at Module.require (node:internal/modules/cjs/loader:1231:19)
+stderr:     at require (node:internal/modules/helpers:177:18)
+stderr:     at Object.<anonymous> (/Users/a1/Downloads/blockchain/problem1/dao-project/node_modules/undici/lib/web/fetch/util.js:12:20)
+stderr:     at Module._compile (node:internal/modules/cjs/loader:1364:14)
+stderr:     at Object.Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+INFO:Detectors:
+Reentrancy in DAOTreasury.executeTransfer(uint256) (contracts/DAOTreasury.sol#124-145):
+        External calls:
+        - (success,None) = address(proposal.to).call{value: proposal.amount}() (contracts/DAOTreasury.sol#140)
+        State variables written after the call(s):
+        - proposal.status = ProposalStatus.EXECUTED (contracts/DAOTreasury.sol#143)
+        DAOTreasury._proposals (contracts/DAOTreasury.sol#30) can be used in cross function reentrancies:
+        - DAOTreasury.getProposal(uint256) (contracts/DAOTreasury.sol#157-176)
+        - DAOTreasury.onlyPendingProposal(uint256) (contracts/DAOTreasury.sol#63-66)
+        - DAOTreasury.proposeTransfer(address,uint256,string) (contracts/DAOTreasury.sol#75-96)
+        - DAOTreasury.vote(uint256,bool) (contracts/DAOTreasury.sol#103-118)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities
+INFO:Detectors:
+DAOTreasury.onlyPendingProposal(uint256) (contracts/DAOTreasury.sol#63-66) uses a dangerous strict equality:
+        - require(bool,string)(_proposals[proposalId].status == ProposalStatus.PENDING,Proposal is not pending) (contracts/DAOTreasury.sol#64)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+ERC20Mock.constructor(string,string,address,uint256).name (contracts/ERC20Mock.sol#7) shadows:
+        - ERC20.name() (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#52-54) (function)
+        - IERC20Metadata.name() (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#15) (function)
+ERC20Mock.constructor(string,string,address,uint256).symbol (contracts/ERC20Mock.sol#7) shadows:
+        - ERC20.symbol() (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#60-62) (function)
+        - IERC20Metadata.symbol() (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#20) (function)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#local-variable-shadowing
+INFO:Detectors:
+4 different versions of Solidity are used:
+        - Version constraint ^0.8.20 is used by:
+                -^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+                -^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+                -^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+                -^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+                -^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+                -^0.8.20 (contracts/DAOTreasury.sol#2)
+                -^0.8.20 (contracts/ERC20Mock.sol#2)
+        - Version constraint >=0.8.4 is used by:
+                ->=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+                ->=0.8.4 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+        - Version constraint >=0.4.16 is used by:
+                ->=0.4.16 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+                ->=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+        - Version constraint >=0.6.2 is used by:
+                ->=0.6.2 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+INFO:Detectors:
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - VerbatimInvalidDeduplication
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess.
+It is used by:
+        - ^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+        - ^0.8.20 (node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#4)
+        - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+        - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/ReentrancyGuard.sol#4)
+        - ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+        - ^0.8.20 (contracts/DAOTreasury.sol#2)
+        - ^0.8.20 (contracts/ERC20Mock.sol#2)
+Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - FullInlinerNonExpressionSplitArgumentEvaluationOrder
+        - MissingSideEffectsOnSelectorAccess
+        - AbiReencodingHeadOverflowWithStaticArrayCleanup
+        - DirtyBytesArrayToStorage
+        - DataLocationChangeInInternalOverride
+        - NestedCalldataArrayAbiReencodingSizeValidation
+        - SignedImmutables.
+It is used by:
+        - >=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+        - >=0.8.4 (node_modules/@openzeppelin/contracts/interfaces/draft-IERC6093.sol#3)
+Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - DirtyBytesArrayToStorage
+        - ABIDecodeTwoDimensionalArrayMemory
+        - KeccakCaching
+        - EmptyByteArrayCopy
+        - DynamicArrayCleanup
+        - ImplicitConstructorCallvalueCheck
+        - TupleAssignmentMultiStackSlotComponents
+        - MemoryArrayCreationOverflow
+        - privateCanBeOverridden
+        - SignedArrayStorageCopy
+        - ABIEncoderV2StorageArrayWithMultiSlotElement
+        - DynamicConstructorArgumentsClippedABIV2
+        - UninitializedFunctionPointerInConstructor_0.4.x
+        - IncorrectEventSignatureInLibraries_0.4.x
+        - ExpExponentCleanup
+        - NestedArrayFunctionCallDecoder
+        - ZeroFunctionSelector.
+It is used by:
+        - >=0.4.16 (node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol#4)
+        - >=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+        - MissingSideEffectsOnSelectorAccess
+        - AbiReencodingHeadOverflowWithStaticArrayCleanup
+        - DirtyBytesArrayToStorage
+        - NestedCalldataArrayAbiReencodingSizeValidation
+        - ABIDecodeTwoDimensionalArrayMemory
+        - KeccakCaching
+        - EmptyByteArrayCopy
+        - DynamicArrayCleanup
+        - MissingEscapingInFormatting
+        - ArraySliceDynamicallyEncodedBaseType
+        - ImplicitConstructorCallvalueCheck
+        - TupleAssignmentMultiStackSlotComponents
+        - MemoryArrayCreationOverflow.
+It is used by:
+        - >=0.6.2 (node_modules/@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+INFO:Detectors:
+Low level call in DAOTreasury.executeTransfer(uint256) (contracts/DAOTreasury.sol#124-145):
+        - (success,None) = address(proposal.to).call{value: proposal.amount}() (contracts/DAOTreasury.sol#140)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (14 contracts with 100 detectors), 10 result(s) found
+(base) a1@MacBook-Pro-121 dao-project %

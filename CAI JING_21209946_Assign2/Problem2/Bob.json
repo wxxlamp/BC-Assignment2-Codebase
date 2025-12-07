@@ -1,0 +1,28 @@
+{
+    "name": "Bob",
+    "description": "The creator Bob avator photo",
+    "external_url": "https://pinata.cloud/",
+    "image": "ipfs://bafkreiel4krmi4mndu3aop2wwtz6ay3q5cttmkjb5maezfivzwtk4msdkq",
+    "image_url": "https://ipfs.io/ipfs/bafkreiel4krmi4mndu3aop2wwtz6ay3q5cttmkjb5maezfivzwtk4msdkq",
+    "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Art"
+    },
+    {
+      "trait_type": "Tier",
+      "value": "Bronze"
+    },
+    {
+      "trait_type": "Influence Score",
+      "value": 0,
+      "display_type": "number"
+    },
+    {
+      "trait_type": "Registration Date",
+      "value": "2024-02-15",
+      "display_type": "date"
+    }
+  ]
+}
+

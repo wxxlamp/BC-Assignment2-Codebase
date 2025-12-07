@@ -1,0 +1,39 @@
+{
+  "network": "sepolia",
+  "deployer": "0x1e4995b3dBf2CEC5155C8b2958E0860fE71EbD42",
+  "timestamp": "2025-11-28T12:31:20.425Z",
+  "contracts": {
+    "FanToken": {
+      "address": "0x8098CD2381f7Fb4F1e9F2310a0Ed5659fdc5c13C",
+      "constructorArgs": []
+    },
+    "InfluencerNFT": {
+      "address": "0xAbbe0406A0403a9494838254F9866f0BeB4d4FFd",
+      "constructorArgs": []
+    },
+    "ReputationManager": {
+      "address": "0x0EBBbFF9299Fb96Ba9B69fC0865DEf8f29952C1a",
+      "constructorArgs": [
+        "0xAbbe0406A0403a9494838254F9866f0BeB4d4FFd",
+        "0x8098CD2381f7Fb4F1e9F2310a0Ed5659fdc5c13C"
+      ]
+    }
+  },
+  "configuration": {
+    "tierThresholds": {
+      "bronze": "0-99",
+      "silver": "100-499",
+      "gold": "500+"
+    },
+    "pointSystem": {
+      "like": "1",
+      "share": "5",
+      "donation": "10",
+      "fanBoost": "50"
+    },
+    "tokenEconomics": {
+      "initialSupply": "1000000.0",
+      "tokensPerBoost": "10.0"
+    }
+  }
+}

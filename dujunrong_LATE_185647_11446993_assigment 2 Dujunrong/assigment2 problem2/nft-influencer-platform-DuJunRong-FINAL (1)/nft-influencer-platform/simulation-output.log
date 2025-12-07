@@ -1,0 +1,80 @@
+Starting interaction simulation...
+
+Accounts:
+Deployer: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+Creator1: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+Creator2: 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC
+Creator3: 0x90F79bf6EB2c4f870365E785982E1f101E93b906
+Fan1: 0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+Fan2: 0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc
+Fan3: 0x976EA74026E726554dB657fA54763abd0C3a0aa9 
+
+═══ PHASE 1: Creator Registration ═══
+
+Registering Creator1 (Gaming)...
+Warning: Could not log interaction for GamerPro
+✓ GamerPro registered
+
+Registering Creator2 (Fashion)...
+Warning: Could not log interaction for FashionQueen
+✓ FashionQueen registered
+
+Registering Creator3 (Tech)...
+Warning: Could not log interaction for TechGuru
+✓ TechGuru registered
+
+═══ PHASE 2: Week 1 Interactions ═══
+
+Week 1: GamerPro gaining traction...
+Warning: Could not log interaction for GamerPro
+Warning: Could not log interaction for GamerPro
+✓ GamerPro: 50 likes + 10 shares = 100 points
+
+Week 1: FashionQueen engaging audience...
+Warning: Could not log interaction for FashionQueen
+✓ FashionQueen: 30 comments = 90 points
+
+═══ PHASE 3: Week 2 - Growing Popularity ═══
+
+Week 2: All creators gaining momentum...
+Warning: Could not log interaction for GamerPro
+Warning: Could not log interaction for GamerPro
+✓ GamerPro: 100 likes + 0.01 ETH donation
+
+Warning: Could not log interaction for FashionQueen
+Warning: Could not log interaction for FashionQueen
+✓ FashionQueen: 200 likes + 50 shares = 450 points (VIRAL!)
+
+Warning: Could not log interaction for TechGuru
+✓ TechGuru: 80 likes = 80 points
+
+═══ PHASE 4: Week 3 - FAN Token Boosts ═══
+
+Distributing FAN tokens to fans...
+✓ Each fan received 1000 FAN tokens
+
+Fans boosting creators with FAN tokens...
+Warning: Could not log interaction for GamerPro
+✓ Fan1 boosted GamerPro with 500 FAN tokens = 1000 points
+
+Warning: Could not log interaction for FashionQueen
+✓ Fan2 boosted FashionQueen with 800 FAN tokens = 1600 points
+
+═══ FINAL CREATOR STANDINGS ═══
+
+Error: could not decode result data (value="0x", info={ "method": "getCreatorProfile", "signature": "getCreatorProfile(address)" }, code=BAD_DATA, version=6.15.0)
+    at makeError (/home/ubuntu/nft-influencer-platform/node_modules/.pnpm/ethers@6.15.0/node_modules/ethers/src.ts/utils/errors.ts:698:21)
+    at assert (/home/ubuntu/nft-influencer-platform/node_modules/.pnpm/ethers@6.15.0/node_modules/ethers/src.ts/utils/errors.ts:719:25)
+    at Interface.decodeFunctionResult (/home/ubuntu/nft-influencer-platform/node_modules/.pnpm/ethers@6.15.0/node_modules/ethers/src.ts/abi/interface.ts:916:15)
+    at staticCallResult (/home/ubuntu/nft-influencer-platform/node_modules/.pnpm/ethers@6.15.0/node_modules/ethers/src.ts/contract/contract.ts:346:35)
+    at staticCall (/home/ubuntu/nft-influencer-platform/node_modules/.pnpm/ethers@6.15.0/node_modules/ethers/src.ts/contract/contract.ts:303:24)
+    at Proxy.getCreatorProfile (/home/ubuntu/nft-influencer-platform/node_modules/.pnpm/ethers@6.15.0/node_modules/ethers/src.ts/contract/contract.ts:351:41)
+    at main (file:///home/ubuntu/nft-influencer-platform/scripts/simulate-interactions.js:200:21) {
+  code: 'BAD_DATA',
+  value: '0x',
+  info: {
+    method: 'getCreatorProfile',
+    signature: 'getCreatorProfile(address)'
+  },
+  shortMessage: 'could not decode result data'
+}

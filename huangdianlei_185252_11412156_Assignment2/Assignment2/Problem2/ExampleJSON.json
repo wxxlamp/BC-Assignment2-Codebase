@@ -1,0 +1,11 @@
+{
+  "name": "Alice Creator Profile",
+  "description": "On-chain reputation profile for Alice, a gaming YouTuber.",
+  "image": "ipfs://QmExampleHash/alice_avatar.png",
+  "attributes": [
+    { "trait_type": "Creator Name", "value": "Alice" },
+    { "trait_type": "Category", "value": "Gaming" },
+    { "trait_type": "Tier", "value": "Gold" },
+    { "trait_type": "Influence Score", "display_type": "number", "value": 1250 }
+  ]
+}

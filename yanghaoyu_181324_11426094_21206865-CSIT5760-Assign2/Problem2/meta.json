@@ -1,0 +1,28 @@
+{
+  "name": "TechGuru_001",
+  "description": "Identity NFT for Tech Influencer 'TechGuru' - Track influence and reputation on-chain",
+  "image": "ipfs://QmXZ9zX8h9Z7yX7G7f6Y6D5S4A3F2G1H0J9K8L7M6N5O4P3Q2R1S0",
+  "attributes": [
+    {
+      "trait_type": "Creator Name",
+      "value": "TechGuru"
+    },
+    {
+      "trait_type": "Category",
+      "value": "Technology"
+    },
+    {
+      "trait_type": "Registration Date",
+      "value": "2025-11-20"
+    },
+    {
+      "trait_type": "Current Tier",
+      "value": "Silver"
+    },
+    {
+      "trait_type": "Influence Score",
+      "value": 2500
+    }
+  ],
+  "external_url": "https://influencer-platform.example.com/profile/0x1111111111111111111111111111111111111111"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "PixelPanda - Profile NFT",
+  "description": "On-chain reputation profile for PixelPanda, a casual gaming streamer.",
+  "image": "ipfs://QmExampleHashPanda/pixelpanda_avatar.png",
+  "external_url": "https://creator-platform.example.com/pixelpanda",
+  "attributes": [
+    { "trait_type": "Creator Name", "value": "PixelPanda" },
+    { "trait_type": "Category", "value": "Gaming" },
+    { "trait_type": "Tier", "value": "Bronze" },
+    {
+      "display_type": "number",
+      "trait_type": "Influence Score",
+      "value": 85
+    }
+  ]
+}

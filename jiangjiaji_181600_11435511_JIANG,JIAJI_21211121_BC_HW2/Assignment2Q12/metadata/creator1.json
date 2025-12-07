@@ -1,0 +1,32 @@
+{
+  "name": "CryptoGamer Pro",
+  "description": "Professional gaming content creator specializing in blockchain games and NFT tutorials",
+  "image": "ipfs://QmSampleHash123456789/creator1-avatar.png",
+  "external_url": "https://example.com/cryptogamerpro",
+  "attributes": [
+    {
+      "trait_type": "Category",
+      "value": "Gaming"
+    },
+    {
+      "trait_type": "Join Date",
+      "value": "2024-11-27"
+    },
+    {
+      "trait_type": "Initial Tier",
+      "value": "Bronze"
+    },
+    {
+      "trait_type": "Specialty",
+      "value": "Blockchain Gaming"
+    }
+  ],
+  "creator_profile": {
+    "social_links": {
+      "twitter": "@cryptogamerpro",
+      "youtube": "CryptoGamerProChannel",
+      "discord": "cryptogamer#1234"
+    },
+    "bio": "Exploring the intersection of gaming and blockchain technology"
+  }
+}

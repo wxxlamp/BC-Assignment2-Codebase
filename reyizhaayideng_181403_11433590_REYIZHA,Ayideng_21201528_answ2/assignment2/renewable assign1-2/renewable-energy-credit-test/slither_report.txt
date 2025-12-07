@@ -1,0 +1,21 @@
+'solc --version' running
+'solc contracts/renewablecontract.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,/Users/reyizhareyizha/Desktop/renewable/renewable-energy-credit-test/contracts' running
+INFO:Printers:
+Compiled with solc
+Total number of contracts in source files: 1
+Source lines of code (SLOC) in source files: 74
+Number of  assembly lines: 0
+Number of optimization issues: 1
+Number of informational issues: 1
+Number of low issues: 1
+Number of medium issues: 0
+Number of high issues: 0
+
+
++-----------------------------+-------------+------+------------+--------------+-------------+
+| Name                        | # functions | ERCS | ERC20 info | Complex code | Features    |
++-----------------------------+-------------+------+------------+--------------+-------------+
+| RenewableEnergyCreditMarket | 8           |      |            | No           | Receive ETH |
+|                             |             |      |            |              | Send ETH    |
++-----------------------------+-------------+------+------------+--------------+-------------+
+INFO:Slither:contracts/renewablecontract.sol analyzed (1 contracts)

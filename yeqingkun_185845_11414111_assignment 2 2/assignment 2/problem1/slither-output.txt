@@ -1,0 +1,87 @@
+'npx hardhat clean' running (wd: C:\Users\25362\Desktop\yeahqinkux\problem1)
+'npx hardhat clean --global' running (wd: C:\Users\25362\Desktop\yeahqinkux\problem1)
+'npx hardhat compile --force' running (wd: C:\Users\25362\Desktop\yeahqinkux\problem1)
+INFO:Detectors:
+Reentrancy in EnergyCreditTrading.buyCredits(address,uint256) 
+(contracts/EnergyCreditTrading.sol#90-112):
+	External calls:
+	- (sent,None) = seller.call{value: totalCost}() (contracts/EnergyCreditTrading.sol#101)
+	- (success,None) = msg.sender.call{value: refund}() (contracts/EnergyCreditTrading.sol#107)
+	Event emitted after the call(s):
+	- CreditsPurchased(msg.sender,seller,amount,totalCost,block.timestamp) 
+(contracts/EnergyCreditTrading.sol#111)
+Reentrancy in MultiSigEscrow.emergencyRefund() (contracts/MultiSigEscrow.sol#226-245):
+	External calls:
+	- (success,None) = buyer.call{value: amountToRefund}() 
+(contracts/MultiSigEscrow.sol#241)
+	Event emitted after the call(s):
+	- FundsReleased(buyer,amountToRefund,block.timestamp) (contracts/MultiSigEscrow.sol#244)
+Reentrancy in DecentralizedTreasury.executeTransfer(uint256) 
+(contracts/DecentralizedTreasury.sol#209-233):
+	External calls:
+	- (success,None) = proposal.recipient.call{value: proposal.amount}() 
+(contracts/DecentralizedTreasury.sol#224)
+	Event emitted after the call(s):
+	- ProposalExecuted(proposalId,proposal.recipient,proposal.amount,block.timestamp) 
+(contracts/DecentralizedTreasury.sol#227-232)
+Reentrancy in MultiSigEscrow.finalizeRelease() (contracts/MultiSigEscrow.sol#137-155):
+	External calls:
+	- (success,None) = seller.call{value: amountToTransfer}() 
+(contracts/MultiSigEscrow.sol#151)
+	Event emitted after the call(s):
+	- FundsReleased(seller,amountToTransfer,block.timestamp) 
+(contracts/MultiSigEscrow.sol#154)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulne
+rabilities-3
+INFO:Detectors:
+DecentralizedTreasury.vote(uint256,bool) (contracts/DecentralizedTreasury.sol#180-203) 
+uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(! proposal.executed,Proposal already executed) 
+(contracts/DecentralizedTreasury.sol#184)
+	- require(bool,string)(! proposal.hasVoted[msg.sender],Already voted) 
+(contracts/DecentralizedTreasury.sol#185)
+DecentralizedTreasury.executeTransfer(uint256) 
+(contracts/DecentralizedTreasury.sol#209-233) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(! proposal.executed,Proposal already executed) 
+(contracts/DecentralizedTreasury.sol#213)
+	- require(bool,string)(address(this).balance >= proposal.amount,Insufficient treasury 
+balance) (contracts/DecentralizedTreasury.sol#214)
+	- require(bool,string)(proposal.yesVotes > threshold,Proposal not approved) 
+(contracts/DecentralizedTreasury.sol#218)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Low level call in DecentralizedTreasury.executeTransfer(uint256) 
+(contracts/DecentralizedTreasury.sol#209-233):
+	- (success,None) = proposal.recipient.call{value: proposal.amount}() 
+(contracts/DecentralizedTreasury.sol#224)
+Low level call in EnergyCreditTrading.buyCredits(address,uint256) 
+(contracts/EnergyCreditTrading.sol#90-112):
+	- (sent,None) = seller.call{value: totalCost}() (contracts/EnergyCreditTrading.sol#101)
+	- (success,None) = msg.sender.call{value: refund}() (contracts/EnergyCreditTrading.sol#107)
+Low level call in EnergyCreditTrading.withdrawFunds() 
+(contracts/EnergyCreditTrading.sol#178-184):
+	- (success,None) = admin.call{value: balance}() (contracts/EnergyCreditTrading.sol#182)
+Low level call in MultiSigEscrow.finalizeRelease() 
+(contracts/MultiSigEscrow.sol#137-155):
+	- (success,None) = seller.call{value: amountToTransfer}() 
+(contracts/MultiSigEscrow.sol#151)
+Low level call in MultiSigEscrow.emergencyRefund() 
+(contracts/MultiSigEscrow.sol#226-245):
+	- (success,None) = buyer.call{value: amountToRefund}() 
+(contracts/MultiSigEscrow.sol#241)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Detectors:
+DecentralizedTreasury.owner (contracts/DecentralizedTreasury.sol#25) should be immutable 
+EnergyCreditTrading.admin (contracts/EnergyCreditTrading.sol#11) should be immutable 
+MultiSigEscrow.buyer (contracts/MultiSigEscrow.sol#11) should be immutable 
+MultiSigEscrow.mediator (contracts/MultiSigEscrow.sol#13) should be immutable 
+MultiSigEscrow.seller (contracts/MultiSigEscrow.sol#12) should be immutable 
+SupplyChainTracker.distributor (contracts/SupplyChainTracker.sol#12) should be immutable 
+SupplyChainTracker.manufacturer (contracts/SupplyChainTracker.sol#11) should be 
+immutable 
+SupplyChainTracker.retailer (contracts/SupplyChainTracker.sol#13) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-
+that-could-be-declared-immutable
+INFO:Slither:. analyzed (4 contracts with 98 detectors), 19 result(s) found
