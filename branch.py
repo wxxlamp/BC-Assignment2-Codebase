@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import re
+import time
 
 def run_git_cmd(cmd, check=True):
     """执行git命令，返回执行结果（状态码、 stdout、 stderr）"""
@@ -185,11 +186,20 @@ def create_and_push_branch(dir_name):
         print(f"✅ 分支 {branch_name} 提交成功")
     
     # 6. 推送到远程仓库
-    print(f"🚀 推送分支 {branch_name} 到远程...")
-    ret_code, _, stderr = run_git_cmd(["git", "push", "--set-upstream", "origin", branch_name])
+   # 6. 推送到远程仓库（添加重试逻辑）
+    max_retries = 3
+    retry_count = 0
+    while retry_count < max_retries:
+        print(f"🚀 推送分支 {branch_name} 到远程（尝试 {retry_count+1}/{max_retries}）...")
+        ret_code, _, stderr = run_git_cmd(["git", "push", "--set-upstream", "origin", branch_name])
+        if ret_code == 0:
+            print(f"✅ 分支 {branch_name} 推送成功")
+            break
+        retry_count += 1
+        print(f"⚠️ 推送失败，正在重试（{retry_count}/{max_retries}）... 错误：{stderr}")
+        time.sleep(2)  # 等待2秒后重试
     if ret_code != 0:
         raise RuntimeError(f"推送分支 {branch_name} 失败：{stderr}")
-    print(f"✅ 分支 {branch_name} 推送成功")
     
     return dir_name, branch_name  # 返回原始目录名和分支名的映射
 
