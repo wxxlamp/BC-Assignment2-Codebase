@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 功能：根据当前目录下的一级子目录创建对应git分支，每个分支仅保留对应目录内容并推送到远程
-修复：自动清理目录名称中的非法字符，生成合法的git分支名
+修复：完整覆盖git分支非法字符，确保所有特殊字符都能被清理
 注意事项：
 1. 仅在git仓库根目录运行
 2. 会删除同名本地/远程分支（请确保老分支内容已备份）
@@ -59,31 +59,51 @@ def get_target_directories():
     return target_dirs
 
 def clean_branch_name(dir_name):
-    """清理目录名称，生成合法的git分支名"""
-    # git分支名规则：
-    # 1. 不能包含 ~ ^ : ? * [ \ # 等字符
-    # 2. 不能包含空格
-    # 3. 不能以 / 开头或结尾，不能有连续的 /
-    # 4. 不能是 . 或 ..
-    # 5. 不能以 - 开头或结尾
+    """清理目录名称，生成合法的git分支名（完整覆盖所有非法字符）"""
+    # Git分支名完整禁止规则（参考官方文档）：
+    # 1. 不能包含 ASCII 控制字符（0-31、127）
+    # 2. 不能包含以下字符：~ ^ : ? * [ \ # " ' ; < > | & ! $ ( ) { } , . /
+    # 3. 不能包含空格、制表符、换行符等空白字符
+    # 4. 不能以 / 开头或结尾，不能有连续的 /
+    # 5. 不能是 . 或 ..
+    # 6. 不能以 - 开头或结尾
+    # 7. 不能包含 @{ （特殊引用语法）
+    # 8. 不能超过 255 个字符
+
+    # 1. 移除ASCII控制字符
+    branch_name = re.sub(r'[\x00-\x1F\x7F]', '', dir_name)
     
-    # 1. 替换非法字符（空格→_，#→_，其他非法字符→_）
-    illegal_chars = r'[~^:?*\\#\s/]'
-    branch_name = re.sub(illegal_chars, '_', dir_name)
+    # 2. 替换所有非法可见字符为下划线（包含[]等之前遗漏的字符）
+    illegal_chars = r'[~^:?*\\#"\';<>|&!$(){}.,/[\]@{} ]'
+    branch_name = re.sub(illegal_chars, '_', branch_name)
     
-    # 2. 替换连续的下划线（避免多个非法字符导致的连续下划线）
+    # 3. 处理斜杠：替换为下划线（避免路径分隔符问题）
+    branch_name = re.sub(r'/', '_', branch_name)
+    
+    # 4. 替换连续的下划线（避免多个非法字符导致的连续下划线）
     branch_name = re.sub(r'_+', '_', branch_name)
     
-    # 3. 移除开头和结尾的下划线、连字符
+    # 5. 移除开头和结尾的下划线、连字符
     branch_name = branch_name.strip('_-')
     
-    # 4. 处理特殊情况：如果清理后为空，使用默认名称
+    # 6. 处理特殊情况：如果清理后为空，使用哈希值生成默认名
     if not branch_name:
-        branch_name = f"dir_{hash(dir_name)[:8]}"  # 使用哈希值避免冲突
+        branch_name = f"dir_{hash(dir_name)[:8]}"
     
-    # 5. 如果以数字开头，添加前缀（可选，git允许数字开头，但加前缀更规范）
+    # 7. 处理以数字开头的情况（可选，增强可读性）
     if branch_name and branch_name[0].isdigit():
         branch_name = f"dir_{branch_name}"
+    
+    # 8. 限制长度（git分支名最大255字符）
+    if len(branch_name) > 255:
+        branch_name = branch_name[:250] + f"_{hash(branch_name)[-4:]}"  # 保留前250字符+哈希后缀
+    
+    # 9. 最后再清理一次可能产生的首尾下划线（避免步骤6后又出现）
+    branch_name = branch_name.strip('_-')
+    
+    # 10. 再次检查空值（极端情况）
+    if not branch_name:
+        branch_name = f"dir_{hash(dir_name)[:8]}"
     
     return branch_name
 
@@ -107,7 +127,7 @@ def clean_branch_content(target_dir):
             raise RuntimeError(f"删除 {entry} 失败：{str(e)}")
 
 def create_and_push_branch(dir_name):
-    """创建分支、清理内容、提交并推送到远程（处理非法分支名）"""
+    """创建分支、清理内容、提交并推送到远程（完整处理所有非法字符）"""
     print(f"\n==================================================")
     print(f"📌 开始处理目录：{dir_name}")
     
@@ -156,6 +176,9 @@ def create_and_push_branch(dir_name):
         print(f"ℹ️  分支 {branch_name} 无更改需要提交")
     else:
         commit_msg = f"Init branch for directory: {dir_name} (branch: {branch_name})"
+        # 提交信息长度限制（git默认限制50字符标题，这里截断处理）
+        if len(commit_msg) > 50:
+            commit_msg = commit_msg[:47] + "..."
         ret_code, _, stderr = run_git_cmd(["git", "commit", "-m", commit_msg])
         if ret_code != 0:
             raise RuntimeError(f"提交分支 {branch_name} 失败：{stderr}")
