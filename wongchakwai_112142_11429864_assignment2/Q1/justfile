@@ -1,9 +1,0 @@
-slither:
-  #!/bin/bash
-  echo "" > slither-result.txt
-  for file in ./contracts/Q*.sol; do
-    slither "$file" >> slither-result.txt 2>&1
-  done
-
-test:
-  pnpm hardhat test solidity --coverage
