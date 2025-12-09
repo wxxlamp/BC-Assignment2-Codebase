@@ -1,9 +1,0 @@
-{
-  "name": "CryptoArtist_01",
-  "description": "Digital Artist focused on abstract generative art.",
-  "image": "ipfs://QmImageHash...",
-  "attributes": [
-    { "trait_type": "Category", "value": "Art" },
-    { "trait_type": "RegistrationDate", "value": "1715000000" }
-  ]
-}
