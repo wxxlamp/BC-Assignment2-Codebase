@@ -1,2 +1,0 @@
-Transaction: https://sepolia.etherscan.io/tx/0x6a589c99d6d8e55d95ee4ff2fbdae0100b6c19e65e2777221ab997ca2ce92a8ds
-Contract: https://sepolia.etherscan.io/address/0xecdb3433a96f859c193031ef4141fdd16c8e53a4#code

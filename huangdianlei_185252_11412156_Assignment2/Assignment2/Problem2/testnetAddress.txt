@@ -1,5 +1,0 @@
-The contract is on routerscan 
-
-InfluencerNFT: https://testnet.routescan.io/address/0xD33796a64A38fd8AED5F582eDC65527Da7714f81/contract/11155111/code?chainid=11155111
-ReputationManager: https://testnet.routescan.io/address/0xcd982587AdfEc89ed2ecf7E46F045B839Fa962B3/contract/11155111/code
-FanToken: https://testnet.routescan.io/address/0x2007b0F08364e579b43E09c27d9Cde2F891943A2/contract/11155111/code
